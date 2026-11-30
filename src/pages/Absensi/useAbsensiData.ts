@@ -14,7 +14,13 @@ export interface AbsensiTodayItem {
   peran: 'Murid' | 'Pelatih';
   nama: string;
   lokasi: string;
+  hari: string;
   sesi: string;
+  startTime?: string | null;
+  endTime?: string | null;
+  canAttend: boolean;
+  scheduleStatus: string;
+  statusLabel: string;
   status: 'Hadir' | 'Tidak Hadir';
 }
 
@@ -39,23 +45,19 @@ function todayIso(): string {
   return new Date().toISOString().slice(0, 10);
 }
 
+export function personScheduleKey(p: AbsensiTodayItem): string {
+  return `${p.peran}|${p.nama}|${p.hari}|${p.sesi}`;
+}
+
 export function useAbsensiData() {
   const { user } = useAuth();
   const admin = user!.role === 'admin';
   const lokasi = user!.lokasi ?? '';
 
-  const {
-    data: history,
-    loading: historyLoading,
-    reload: reloadHistory,
-  } = useResource('/absensi', fetchAttendance);
-
-  const {
-    data: todayResponse,
-    loading: todayLoading,
-    reload: reloadToday,
-  } = useResource('/absensi/today', fetchTodayPeople);
-
+  const { data: history, loading: historyLoading, reload: reloadHistory } =
+    useResource('/absensi', fetchAttendance);
+  const { data: todayResponse, loading: todayLoading, reload: reloadToday } =
+    useResource('/absensi/today', fetchTodayPeople);
   const { data: locationData } = useResource('/locations', fetchLocations);
 
   const absen = useMemo(() => history ?? [], [history]);
@@ -79,18 +81,27 @@ export function useAbsensiData() {
   async function submitAttendance(
     draft: Record<string, 'Hadir' | 'Tidak Hadir'>,
   ): Promise<boolean> {
-    const rows: AbsenPayload[] = people.map((p) => ({
-      tgl: todayIso(),
-      nama: p.nama,
-      peran: p.peran,
-      lokasi: p.lokasi || lokasi,
-      st: draft[`${p.peran}|${p.nama}`] ?? p.status ?? 'Tidak Hadir',
-    }));
+    const activePeople = people.filter((p) => p.canAttend);
+    if (activePeople.length === 0) {
+      toast.error('Tidak ada jadwal kelas yang sedang berlangsung saat ini.');
+      return false;
+    }
+
+    const rows: (AbsenPayload & { hari: string; sesi: string })[] =
+      activePeople.map((p) => ({
+        tgl: todayIso(),
+        nama: p.nama,
+        peran: p.peran,
+        lokasi: p.lokasi || lokasi,
+        hari: p.hari,
+        sesi: p.sesi,
+        st: draft[personScheduleKey(p)] ?? p.status ?? 'Tidak Hadir',
+      }));
 
     try {
       await apiSend<AbsenResult>('/absensi', 'POST', rows);
       await Promise.all([reloadHistory(), reloadToday()]);
-      toast.success('Absensi hari ini berhasil tersimpan.');
+      toast.success('Absensi sesi aktif berhasil tersimpan.');
       return true;
     } catch (err) {
       toast.error(
