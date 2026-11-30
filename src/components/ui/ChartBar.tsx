@@ -16,8 +16,8 @@ export default function ChartBar({
   const [hoveredIdx, setHoveredIdx] = useState<number | null>(null);
 
   const rawMax = Math.max(...data, 0);
-  // Round up max for clean gridlines (e.g., if max is 7 -> 8 or 10)
-  const max = rawMax === 0 ? 5 : Math.ceil(rawMax * 1.15);
+  // Bulatkan ke kelipatan 4 agar 4 interval grid (0.25, 0.5, 0.75, 1) selalu menghasilkan angka bulat merata
+  const max = rawMax === 0 ? 4 : Math.ceil((rawMax * 1.15) / 4) * 4;
   const peakIndex = data.indexOf(Math.max(...data));
 
   const gridSteps = [1, 0.75, 0.5, 0.25, 0];

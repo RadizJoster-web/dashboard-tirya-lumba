@@ -23,6 +23,7 @@ export function usePengelolaData() {
   const {
     data,
     loading: isLoading,
+    error,
     reload,
   } = useResource('/pool-managers', fetchManagers);
   const { data: locationData, loading: locationsLoading } = useResource(
@@ -114,6 +115,8 @@ export function usePengelolaData() {
     crudRows,
     locationOptions,
     isLoading: isLoading || locationsLoading,
+    error,
+    reload,
     addManager,
     updateManager,
     deleteManager,

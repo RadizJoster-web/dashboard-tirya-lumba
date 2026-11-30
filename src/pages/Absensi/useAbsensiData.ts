@@ -64,10 +64,10 @@ export function useAbsensiData() {
     [locationData],
   );
 
-  const rawPeople = useMemo(
-    () => todayResponse?.data ?? [],
-    [todayResponse],
-  );
+  const rawPeople = useMemo(() => {
+    if (Array.isArray(todayResponse)) return todayResponse as AbsensiTodayItem[];
+    return todayResponse?.data ?? [];
+  }, [todayResponse]);
 
   const people = useMemo(() => {
     if (admin) return rawPeople;
