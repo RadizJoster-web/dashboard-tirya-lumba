@@ -1,120 +1,111 @@
-import { Clock, Lock } from 'lucide-react';
+import { ClipboardCheck, Clock, Lock, MapPin, Users } from 'lucide-react';
 import type { DataTableColumn } from '../../components/ui/DataTable';
-import { RoleTag } from '../../components/ui';
-import { personScheduleKey, type AbsensiTodayItem } from './useAbsensiData';
+import { Button } from '../../components/ui';
+import type { ClassScheduleItem } from './useAbsensiData';
 
-const TODAY_ID = [
-  'Minggu',
-  'Senin',
-  'Selasa',
-  'Rabu',
-  'Kamis',
-  'Jumat',
-  'Sabtu',
-][new Date().getDay()];
+function dayBadge(offset: number): string | null {
+  if (offset === 0) return 'Hari Ini';
+  if (offset === 1) return 'Besok';
+  return null;
+}
 
 export function buildAbsensiColumns(
-  lokasi: string,
-  draft: Record<string, 'Hadir' | 'Tidak Hadir'>,
-  onPick: (key: string, status: 'Hadir' | 'Tidak Hadir') => void,
-): DataTableColumn<AbsensiTodayItem>[] {
-  return [
+  admin: boolean,
+  onOpenClass: (cls: ClassScheduleItem) => void,
+): DataTableColumn<ClassScheduleItem>[] {
+  const cols: DataTableColumn<ClassScheduleItem>[] = [
     {
-      key: 'nama',
-      header: 'Nama Peserta',
-      width: '28%',
-      primary: true,
-      render: (p) => (
-        <div>
-          <span className="block font-semibold text-[#1D3557] text-sm truncate">
-            {p.nama}
-          </span>
-          <span className="block text-xs text-slate-400 truncate">
-            {p.lokasi || lokasi || 'Kolam Cabang'}
-          </span>
-        </div>
-      ),
-    },
-    {
-      key: 'peran',
-      header: 'Peran',
-      width: '14%',
-      render: (p) => (
-        <RoleTag role={p.peran === 'Pelatih' ? 'instructor' : 'student'}>
-          {p.peran}
-        </RoleTag>
-      ),
-    },
-    {
-      key: 'sesi',
+      key: 'jadwal',
       header: 'Hari & Jam Sesi',
-      width: '28%',
-      render: (p) => (
-        <div className="space-y-0.5">
-          <div className="flex items-center gap-1.5">
-            <span className="text-xs font-bold text-[#1D3557]">
-              {p.hari} · {p.sesi}
-            </span>
-            {p.hari === TODAY_ID && (
-              <span className="rounded-full bg-sky-50 px-2 py-0.5 text-[10px] font-bold text-[#0077B6]">
-                Hari Ini
-              </span>
-            )}
-          </div>
-          <span className="flex items-center gap-1 text-[11px] text-slate-500 tabular-nums">
-            <Clock className="h-3 w-3 text-slate-400" />
-            {p.startTime && p.endTime
-              ? `${p.startTime} – ${p.endTime} WIB`
-              : 'Jam sesi belum diatur'}
-          </span>
-        </div>
-      ),
-    },
-    {
-      key: 'kehadiran',
-      header: 'Status Presensi',
-      width: '30%',
-      render: (p) => {
-        if (!p.canAttend) {
-          return (
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-500">
-              <Lock className="h-3 w-3" />
-              {p.statusLabel || 'Belum Waktunya'}
-            </span>
-          );
-        }
-
-        const key = personScheduleKey(p);
-        const v = draft[key] ?? p.status ?? 'Tidak Hadir';
-        const isHadir = v === 'Hadir';
-
+      width: admin ? '28%' : '34%',
+      primary: true,
+      render: (c) => {
+        const tag = dayBadge(c.dayOffset);
         return (
-          <div className="inline-flex rounded-full border border-gray-200 bg-white p-0.5 shadow-2xs">
-            <button
-              type="button"
-              onClick={() => onPick(key, 'Hadir')}
-              className={`rounded-full px-3 py-1 text-xs font-bold transition-all duration-150 cursor-pointer ${
-                isHadir
-                  ? 'bg-[#DCFCE7] text-[#166534] shadow-2xs'
-                  : 'text-slate-400 hover:text-slate-600'
-              }`}
-            >
-              Hadir
-            </button>
-            <button
-              type="button"
-              onClick={() => onPick(key, 'Tidak Hadir')}
-              className={`rounded-full px-3 py-1 text-xs font-bold transition-all duration-150 cursor-pointer ${
-                !isHadir
-                  ? 'bg-[#FFE4DF] text-[#C93B2B] shadow-2xs'
-                  : 'text-slate-400 hover:text-slate-600'
-              }`}
-            >
-              Tidak Hadir
-            </button>
+          <div className="space-y-0.5">
+            <div className="flex items-center gap-1.5">
+              <span className="text-sm font-bold text-[#1D3557]">
+                {c.hari} · {c.sesi}
+              </span>
+              {tag && (
+                <span
+                  className={`rounded-full px-2 py-0.5 text-[10px] font-bold ${
+                    c.dayOffset === 0
+                      ? 'bg-sky-50 text-[#0077B6]'
+                      : 'bg-amber-50 text-amber-700'
+                  }`}
+                >
+                  {tag}
+                </span>
+              )}
+            </div>
+            <span className="flex items-center gap-1 text-xs text-slate-500 tabular-nums">
+              <Clock className="h-3.5 w-3.5 text-slate-400" />
+              {c.startTime && c.endTime
+                ? `${c.startTime} – ${c.endTime} WIB`
+                : 'Jam sesi belum diatur'}
+            </span>
           </div>
         );
       },
     },
   ];
+
+  if (admin) {
+    cols.push({
+      key: 'lokasi',
+      header: 'Lokasi Kolam',
+      width: '22%',
+      render: (c) => (
+        <span className="inline-flex items-center gap-1.5 rounded-full bg-slate-100 px-2.5 py-1 text-xs font-semibold text-slate-700">
+          <MapPin className="h-3.5 w-3.5 text-[#0077B6]" />
+          {c.lokasi}
+        </span>
+      ),
+    });
+  }
+
+  cols.push(
+    {
+      key: 'peserta',
+      header: 'Pelatih & Murid',
+      width: admin ? '26%' : '36%',
+      render: (c) => (
+        <div className="space-y-0.5">
+          <span className="block text-sm font-semibold text-[#1D3557] truncate">
+            {c.instructor.nama}
+          </span>
+          <span className="inline-flex items-center gap-1 text-xs text-slate-500">
+            <Users className="h-3.5 w-3.5 text-slate-400" />
+            {c.students.length} Murid terdaftar
+          </span>
+        </div>
+      ),
+    },
+    {
+      key: 'aksi',
+      header: 'Presensi Kelas',
+      width: admin ? '24%' : '30%',
+      align: 'right',
+      render: (c) =>
+        c.canAttend ? (
+          <Button
+            variant="primary"
+            size="sm"
+            onClick={() => onOpenClass(c)}
+            className="inline-flex items-center gap-1.5"
+          >
+            <ClipboardCheck className="h-3.5 w-3.5" />
+            Buka Absensi
+          </Button>
+        ) : (
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-500">
+            <Lock className="h-3 w-3" />
+            {c.statusLabel}
+          </span>
+        ),
+    },
+  );
+
+  return cols;
 }

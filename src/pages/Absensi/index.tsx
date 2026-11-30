@@ -10,9 +10,9 @@ export default function Absensi() {
     lokasi,
     absen,
     locations,
-    people,
+    classes,
     loading,
-    submitAttendance,
+    submitClassAttendance,
   } = useAbsensiData();
 
   const [activeTab, setActiveTab] = useState<'today' | 'history'>('today');
@@ -66,9 +66,11 @@ export default function Absensi() {
       {/* Render Active View */}
       {activeTab === 'today' ? (
         <AbsensiManagerView
+          admin={admin}
           lokasi={lokasi}
-          people={people}
-          onSave={submitAttendance}
+          locations={locations}
+          classes={classes}
+          onSaveClass={submitClassAttendance}
         />
       ) : (
         <AbsensiAdminView

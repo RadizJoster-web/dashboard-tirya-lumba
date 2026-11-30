@@ -10,33 +10,34 @@ import type {
 } from '../../lib/api/types';
 import { useAuth } from '../../lib/auth-context';
 
-export interface AbsensiTodayItem {
-  peran: 'Murid' | 'Pelatih';
+export interface ClassMemberItem {
+  id: string;
   nama: string;
-  lokasi: string;
-  hari: string;
-  sesi: string;
-  startTime?: string | null;
-  endTime?: string | null;
-  canAttend: boolean;
-  scheduleStatus: string;
-  statusLabel: string;
+  peran: 'Pelatih' | 'Murid';
   status: 'Hadir' | 'Tidak Hadir';
 }
 
-interface TodayApiResponse {
-  success: boolean;
-  today: string;
-  date: string;
-  totalItems: number;
-  data: AbsensiTodayItem[];
+export interface ClassScheduleItem {
+  id: string;
+  locationId: string;
+  lokasi: string;
+  hari: string;
+  sesi: string;
+  startTime: string | null;
+  endTime: string | null;
+  dayOffset: number;
+  canAttend: boolean;
+  scheduleStatus: string;
+  statusLabel: string;
+  instructor: ClassMemberItem;
+  students: ClassMemberItem[];
 }
 
 const fetchAttendance = (): Promise<ServerAbsen[]> =>
   apiGet<ServerAbsen[]>('/absensi');
 
-const fetchTodayPeople = (): Promise<TodayApiResponse> =>
-  apiGet<TodayApiResponse>('/absensi/today');
+const fetchClassSchedules = (): Promise<ClassScheduleItem[]> =>
+  apiGet<ClassScheduleItem[]>('/absensi/today');
 
 const fetchLocations = (): Promise<ServerLocation[]> =>
   apiGet<ServerLocation[]>('/locations');
@@ -45,8 +46,8 @@ function todayIso(): string {
   return new Date().toISOString().slice(0, 10);
 }
 
-export function personScheduleKey(p: AbsensiTodayItem): string {
-  return `${p.peran}|${p.nama}|${p.hari}|${p.sesi}`;
+export function memberKey(m: ClassMemberItem): string {
+  return `${m.peran}|${m.nama}`;
 }
 
 export function useAbsensiData() {
@@ -56,8 +57,8 @@ export function useAbsensiData() {
 
   const { data: history, loading: historyLoading, reload: reloadHistory } =
     useResource('/absensi', fetchAttendance);
-  const { data: todayResponse, loading: todayLoading, reload: reloadToday } =
-    useResource('/absensi/today', fetchTodayPeople);
+  const { data: rawClasses, loading: classesLoading, reload: reloadClasses } =
+    useResource('/absensi/today', fetchClassSchedules);
   const { data: locationData } = useResource('/locations', fetchLocations);
 
   const absen = useMemo(() => history ?? [], [history]);
@@ -66,46 +67,43 @@ export function useAbsensiData() {
     [locationData],
   );
 
-  const rawPeople = useMemo(() => {
-    if (Array.isArray(todayResponse)) return todayResponse as AbsensiTodayItem[];
-    return todayResponse?.data ?? [];
-  }, [todayResponse]);
+  const classes = useMemo(() => {
+    const list = Array.isArray(rawClasses) ? rawClasses : [];
+    if (admin) return list;
+    return list.filter((c) => !lokasi || c.lokasi === lokasi);
+  }, [rawClasses, admin, lokasi]);
 
-  const people = useMemo(() => {
-    if (admin) return rawPeople;
-    return rawPeople.filter((p) => !lokasi || p.lokasi === lokasi);
-  }, [rawPeople, admin, lokasi]);
+  const loading = historyLoading || classesLoading;
 
-  const loading = historyLoading || todayLoading;
-
-  async function submitAttendance(
+  async function submitClassAttendance(
+    cls: ClassScheduleItem,
     draft: Record<string, 'Hadir' | 'Tidak Hadir'>,
   ): Promise<boolean> {
-    const activePeople = people.filter((p) => p.canAttend);
-    if (activePeople.length === 0) {
-      toast.error('Tidak ada jadwal kelas yang sedang berlangsung saat ini.');
+    if (!cls.canAttend) {
+      toast.error('Presensi hanya dapat diisi pada hari dan jam sesi yang sesuai.');
       return false;
     }
 
+    const members: ClassMemberItem[] = [cls.instructor, ...cls.students];
     const rows: (AbsenPayload & { hari: string; sesi: string })[] =
-      activePeople.map((p) => ({
+      members.map((m) => ({
         tgl: todayIso(),
-        nama: p.nama,
-        peran: p.peran,
-        lokasi: p.lokasi || lokasi,
-        hari: p.hari,
-        sesi: p.sesi,
-        st: draft[personScheduleKey(p)] ?? p.status ?? 'Tidak Hadir',
+        nama: m.nama,
+        peran: m.peran,
+        lokasi: cls.lokasi || lokasi,
+        hari: cls.hari,
+        sesi: cls.sesi,
+        st: draft[memberKey(m)] ?? m.status ?? 'Tidak Hadir',
       }));
 
     try {
       await apiSend<AbsenResult>('/absensi', 'POST', rows);
-      await Promise.all([reloadHistory(), reloadToday()]);
-      toast.success('Absensi sesi aktif berhasil tersimpan.');
+      await Promise.all([reloadHistory(), reloadClasses()]);
+      toast.success(`Presensi kelas ${cls.sesi} (${cls.lokasi}) berhasil disimpan.`);
       return true;
     } catch (err) {
       toast.error(
-        err instanceof Error ? err.message : 'Gagal menyimpan absensi.',
+        err instanceof Error ? err.message : 'Gagal menyimpan presensi.',
       );
       return false;
     }
@@ -116,8 +114,8 @@ export function useAbsensiData() {
     lokasi,
     absen,
     locations,
-    people,
+    classes,
     loading,
-    submitAttendance,
+    submitClassAttendance,
   };
 }

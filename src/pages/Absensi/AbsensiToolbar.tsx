@@ -1,17 +1,17 @@
 import React from 'react';
-import { Button } from '../../components/ui';
 
 const DAYS = ['Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu', 'Minggu'];
 
 interface AbsensiToolbarProps {
+  admin: boolean;
   lokasi: string;
-  totalPeople: number;
+  locations: string[];
+  selectedLocation: string;
+  onSelectLocation: (loc: string) => void;
+  totalClasses: number;
   activeCount: number;
   selectedDay: string;
   onSelectDay: (day: string) => void;
-  saving: boolean;
-  onMarkAll: (status: 'Hadir' | 'Tidak Hadir') => void;
-  onSave: () => void;
 }
 
 function todayFormatted(): string {
@@ -23,77 +23,74 @@ function todayFormatted(): string {
   });
 }
 
+const selectClass =
+  'rounded-full border border-gray-200 bg-white px-3.5 py-1.5 text-xs font-semibold text-slate-700 shadow-2xs focus:border-[#00B4D8] focus:outline-none cursor-pointer';
+
 export const AbsensiToolbar: React.FC<AbsensiToolbarProps> = ({
+  admin,
   lokasi,
-  totalPeople,
+  locations,
+  selectedLocation,
+  onSelectLocation,
+  totalClasses,
   activeCount,
   selectedDay,
   onSelectDay,
-  saving,
-  onMarkAll,
-  onSave,
 }) => {
   return (
     <div className="anim-enter flex flex-col lg:flex-row lg:items-center justify-between gap-3 bg-white p-4.5 rounded-xl border border-gray-200 shadow-2xs">
       <div>
         <span className="text-xs font-semibold uppercase tracking-wider text-slate-400 block">
-          Jadwal & Presensi Kelas
+          Daftar Jadwal Kelas
         </span>
         <h3 className="font-display text-base font-bold text-[#1D3557] mt-0.5">
           {todayFormatted()}
         </h3>
         <p className="text-xs text-slate-500">
-          {lokasi ? `Cabang ${lokasi}` : 'Semua Kolam Cabang'} ·{' '}
-          {totalPeople} jadwal terdaftar ·{' '}
-          <span className={activeCount > 0 ? 'font-semibold text-emerald-600' : 'text-slate-500'}>
-            {activeCount} sesi aktif sekarang
+          {admin ? 'Seluruh Lokasi Kolam' : `Kolam ${lokasi || 'Cabang'}`} ·{' '}
+          {totalClasses} kelas terjadwal ·{' '}
+          <span
+            className={
+              activeCount > 0
+                ? 'font-semibold text-emerald-600'
+                : 'text-slate-500'
+            }
+          >
+            {activeCount} kelas dapat diabsen saat ini
           </span>
         </p>
       </div>
 
       <div className="flex flex-wrap items-center gap-2">
+        {admin && (
+          <select
+            value={selectedLocation}
+            onChange={(e) => onSelectLocation(e.target.value)}
+            aria-label="Filter lokasi kolam"
+            className={selectClass}
+          >
+            <option value="ALL">Semua Lokasi Kolam</option>
+            {locations.map((l) => (
+              <option key={l} value={l}>
+                {l}
+              </option>
+            ))}
+          </select>
+        )}
+
         <select
           value={selectedDay}
           onChange={(e) => onSelectDay(e.target.value)}
           aria-label="Filter hari jadwal"
-          className="rounded-full border border-gray-200 bg-white px-3.5 py-1.5 text-xs font-semibold text-slate-700 shadow-2xs focus:border-[#00B4D8] focus:outline-none cursor-pointer"
+          className={selectClass}
         >
-          <option value="ALL">Semua Hari</option>
+          <option value="ALL">Semua Hari (Urut Terdekat)</option>
           {DAYS.map((d) => (
             <option key={d} value={d}>
               {d}
             </option>
           ))}
         </select>
-
-        {activeCount > 0 && (
-          <div className="flex items-center gap-1.5">
-            <Button
-              variant="ghost"
-              size="sm"
-              onClick={() => onMarkAll('Hadir')}
-              className="text-xs px-2.5 py-1"
-            >
-              Semua Hadir
-            </Button>
-            <Button
-              variant="ghost"
-              size="sm"
-              onClick={() => onMarkAll('Tidak Hadir')}
-              className="text-xs px-2.5 py-1"
-            >
-              Reset
-            </Button>
-          </div>
-        )}
-
-        <Button
-          variant="primary"
-          onClick={onSave}
-          disabled={saving || activeCount === 0}
-        >
-          {saving ? 'Menyimpan Presensi…' : 'Simpan Presensi Sesi Aktif'}
-        </Button>
       </div>
     </div>
   );
