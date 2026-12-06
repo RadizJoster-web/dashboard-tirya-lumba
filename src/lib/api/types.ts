@@ -100,6 +100,7 @@ export interface ServerAbsen {
   peran: 'Murid' | 'Pelatih';
   lokasi: string;
   st: 'Hadir' | 'Tidak Hadir';
+  proofImageUrl?: string | null;
 }
 
 export interface AbsenPayload {

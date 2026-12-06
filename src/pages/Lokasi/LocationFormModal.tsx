@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import type { FormEvent } from 'react';
 import { Plus, X } from 'lucide-react';
 import Modal from '../../components/ui/Modal';
@@ -37,6 +37,11 @@ export default function LocationFormModal({
   const [imageUrl, setImageUrl] = useState<string>(
     form?.kind === 'edit' ? (form.row.imageUrl ?? '') : ''
   );
+
+  useEffect(() => {
+    setSelectedAreaId(form?.kind === 'edit' ? (form.row.areaId ?? '') : '');
+    setImageUrl(form?.kind === 'edit' ? (form.row.imageUrl ?? '') : '');
+  }, [form]);
 
   if (!form) return null;
 

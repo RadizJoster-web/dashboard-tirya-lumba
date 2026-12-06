@@ -1,7 +1,7 @@
 # Frontend Dasbor Manajemen PRD — PT Tirya Lumba
 ## Dokumen Kebutuhan Produk & Arsitektur Teknis Dasbor Operasional
 
-> **Status:** Resmi — Versi 2.2  
+> **Status:** Resmi — Versi 2.3  
 > **Framework:** React 19, Vite (SPA), TypeScript, Tailwind CSS, SWR / Custom Hook `useResource`  
 > **Port Standar:** 5173  
 > **Batasan Kode:** Maksimal 150 baris per file `.ts` / `.tsx`
@@ -31,7 +31,9 @@
    - Urutan otomatis berdasarkan **hari ini atau terdekat** (`Hari Ini` / `Besok` / dst.).
    - Tombol **"Buka Absensi"** hanya aktif saat hari dan jam sesi (`startTime–endTime` WIB) sedang berlangsung; di luar waktu kelas, status terkunci dengan keterangan waktu.
    - Modal `AbsensiClassModal` menampilkan pelatih & seluruh murid dalam kelas tersebut untuk dicatat kehadirannya (`Hadir` / `Tidak Hadir`), mengurangi `activeSessions` murid secara otomatis.
-6. **Keamanan Modal & Ketahanan Error:**
+   - Tab **Riwayat Presensi** menampilkan tautan **Lihat Bukti Foto** untuk presensi murid privat apartemen yang diunggah oleh pelatih.
+6. **Keamanan Modal, Kolam Tanpa Foto & Ketahanan Error:**
+   - Penambahan/edit kolam renang baru tanpa foto (`imageUrl: null`) ditangani aman tanpa error dan mereset state gambar secara bersih.
    - Seluruh modal formulir (`Modal.tsx`) hanya dapat ditutup via tombol `X` atau tombol aksi footer (`closeOnBackdrop: false`).
    - Halaman `Pengelola` menampilkan banner error + tombol *"Coba lagi"* jika API gagal, dan sumbu-Y grafik `Overview` dibulatkan ke kelipatan 4 agar interval selalu merata.
 
