@@ -16,6 +16,8 @@ export interface ServerRegistration {
 export interface ServerRegistrationDetail extends ServerRegistration {
   packageId?: string | null;
   locationId?: string | null;
+  isCustomLocation?: boolean;
+  customLocationName?: string | null;
   instructorId?: string | null;
   firstMeetDate?: string | null;
   firstMeetSession?: string | null;
