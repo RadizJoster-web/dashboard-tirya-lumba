@@ -73,7 +73,14 @@ export default function App() {
             >
               <Route index element={<Navigate to="/overview" replace />} />
               <Route path="overview" element={<Overview />} />
-              <Route path="monitoring" element={<Monitoring />} />
+              <Route
+                path="monitoring"
+                element={
+                  <ProtectedRoute allowedRoles={['admin']}>
+                    <Monitoring />
+                  </ProtectedRoute>
+                }
+              />
               <Route path="pendaftaran" element={<Pendaftaran />} />
               <Route path="pendaftaran/:id" element={<PendaftaranDetail />} />
               <Route

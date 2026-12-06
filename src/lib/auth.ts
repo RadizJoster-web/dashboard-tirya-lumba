@@ -134,7 +134,7 @@ export const NAV: { path: string; label: string }[] = [
 
 export const ROLE_PATHS: Record<Role, string[]> = {
   admin: NAV.map((n) => n.path),
-  pengelola: ['/overview', '/monitoring', '/pendaftaran', '/siswa', '/pelatih', '/absen', '/profil'],
+  pengelola: ['/overview', '/pendaftaran', '/siswa', '/pelatih', '/absen', '/profil'],
 };
 
 export function pathsFor(role: Role): { path: string; label: string }[] {
