@@ -7,7 +7,7 @@ interface BrandLogoProps {
 export default function BrandLogo({ sz = 28, className = '' }: BrandLogoProps) {
   return (
     <img
-      src="/favicon.png"
+      src="/favicon.webp"
       alt="Tirya Lumba"
       width={sz}
       height={sz}
