@@ -1,9 +1,10 @@
 import { useState, useEffect } from 'react';
-import { useParams, useNavigate, Link } from 'react-router-dom';
+import { useParams, useNavigate } from 'react-router-dom';
 import { toast } from 'sonner';
-import { ArrowLeft, Mail, Phone } from 'lucide-react';
+import { Mail, Phone } from 'lucide-react';
 import { apiGet, assetUrl } from '../../lib/api/client';
 import { RouteLoading } from '../../components/loading';
+import { BackLink, PageHeader } from '../../components/ui';
 import StatusBadge from '../../components/ui/StatusBadge';
 import { formatWaUrl, initials } from '../../lib/format';
 import type { ServerSiswaDetail } from './siswaDetailTypes';
@@ -56,15 +57,12 @@ export default function SiswaDetail() {
   const registrations = detail.registrations ?? [];
 
   return (
-    <div className="space-y-6 pb-12 max-w-5xl">
-      <div>
-        <Link
-          to="/siswa"
-          className="inline-flex items-center gap-2 text-sm font-semibold text-slate-500 hover:text-[#0077B6] transition-colors"
-        >
-          <ArrowLeft size={16} /> Kembali ke Daftar Siswa
-        </Link>
-      </div>
+    <div className="space-y-5 pb-12 max-w-5xl">
+      <PageHeader
+        title="Detail Siswa"
+        subtitle="Informasi pribadi, kuota sesi aktif, riwayat pendaftaran, dan catatan kehadiran"
+      />
+      <BackLink label="Kembali ke Daftar Siswa" to="/siswa" />
 
       <div className="rounded-xl border border-gray-200 bg-white p-6 shadow-2xs flex flex-col md:flex-row md:items-center justify-between gap-6">
         <div className="flex items-center gap-5">

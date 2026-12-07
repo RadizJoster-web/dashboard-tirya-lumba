@@ -5,9 +5,12 @@ import { RouteLoading } from '../../components/loading';
 import { PageHeader } from '../../components/ui';
 import type { ServerRegistration } from '../../lib/api/types';
 import PendaftaranFilter, { type StatusAntrean, type TipeAntrean } from './PendaftaranFilter';
+import PendaftaranPagination from './PendaftaranPagination';
 import PendaftaranTable from './PendaftaranTable';
 import PendaftaranRejectModal from './PendaftaranRejectModal';
 import { usePendaftaranData } from './usePendaftaranData';
+
+const PAGE_SIZE = 10;
 
 export default function Pendaftaran() {
   const navigate = useNavigate();
@@ -24,6 +27,7 @@ export default function Pendaftaran() {
 
   const [tipeAntrean, setTipeAntrean] = useState<TipeAntrean>('Semua');
   const [statusFilter, setStatusFilter] = useState<StatusAntrean>('ALL');
+  const [page, setPage] = useState(1);
   const [rejectTarget, setRejectTarget] = useState<ServerRegistration | null>(null);
 
   if (isLoading) {
@@ -39,6 +43,13 @@ export default function Pendaftaran() {
 
   const filteredRows = scopedRows.filter((r) =>
     statusFilter === 'ALL' ? true : r.status === statusFilter,
+  );
+
+  const totalPages = Math.max(1, Math.ceil(filteredRows.length / PAGE_SIZE));
+  const safePage = Math.min(page, totalPages);
+  const pageRows = filteredRows.slice(
+    (safePage - 1) * PAGE_SIZE,
+    safePage * PAGE_SIZE,
   );
 
   const pendingCount = scopedRows.filter((r) => r.status === 'PENDING').length;
@@ -70,17 +81,31 @@ export default function Pendaftaran() {
       <PendaftaranFilter
         isAdmin={admin}
         tipeAntrean={tipeAntrean}
-        onChangeTipe={setTipeAntrean}
+        onChangeTipe={(tipe) => {
+          setTipeAntrean(tipe);
+          setPage(1);
+        }}
         statusFilter={statusFilter}
-        onChangeStatus={setStatusFilter}
+        onChangeStatus={(status) => {
+          setStatusFilter(status);
+          setPage(1);
+        }}
       />
 
       <PendaftaranTable
-        rows={filteredRows}
+        rows={pageRows}
         actionLoading={actionLoading}
         onDetail={(id) => navigate(`/pendaftaran/${id}`)}
         onApprove={(id) => void approveRegistration(id)}
         onReject={(target) => setRejectTarget(target)}
+      />
+
+      <PendaftaranPagination
+        totalItems={filteredRows.length}
+        safePage={safePage}
+        totalPages={totalPages}
+        onPrev={() => setPage(safePage - 1)}
+        onNext={() => setPage(safePage + 1)}
       />
 
       <PendaftaranRejectModal

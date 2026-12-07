@@ -1,5 +1,6 @@
 import React from 'react';
-import { ArrowLeft, Loader2 } from 'lucide-react';
+import { Loader2 } from 'lucide-react';
+import { BackLink } from '../../components/ui';
 import { CoachAccordionItem } from './CoachAccordionItem';
 import type { PoolCapacityItem } from '../../lib/api/types';
 
@@ -23,14 +24,7 @@ export const PoolDrillDownView: React.FC<PoolDrillDownViewProps> = ({
 
   return (
     <div className="space-y-5">
-      <button
-        type="button"
-        onClick={onBack}
-        className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-500 hover:text-[#0077B6] transition-colors cursor-pointer"
-      >
-        <ArrowLeft size={14} />
-        Kembali ke Katalog Kolam
-      </button>
+      <BackLink label="Kembali ke Katalog Kolam" onClick={onBack} />
 
       <div className="rounded-2xl border border-gray-200 bg-white p-5 sm:p-6 shadow-2xs space-y-5">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-gray-100 pb-5">

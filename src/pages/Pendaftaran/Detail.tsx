@@ -1,10 +1,10 @@
 import { useParams } from 'react-router-dom';
 import { assetUrl } from '../../lib/api/client';
 import { RouteLoading } from '../../components/loading';
+import { BackLink, PageHeader } from '../../components/ui';
 import PendaftaranRejectModal from './PendaftaranRejectModal';
 import type { ServerRegistration } from '../../lib/api/types';
 import { usePendaftaranDetail } from './usePendaftaranDetail';
-import { PendaftaranDetailHeader } from './PendaftaranDetailHeader';
 import { PendaftaranDetailOperational } from './PendaftaranDetailOperational';
 import { PendaftaranDetailAttachments } from './PendaftaranDetailAttachments';
 import { PendaftaranDetailSidebar } from './PendaftaranDetailSidebar';
@@ -47,11 +47,12 @@ export default function PendaftaranDetail() {
   };
 
   return (
-    <div className="space-y-6 pb-12">
-      <PendaftaranDetailHeader
-        detail={detail}
-        isInstructor={isInstructor}
+    <div className="space-y-5 pb-12">
+      <PageHeader
+        title="Detail Pendaftaran"
+        subtitle="Tinjau data lengkap, kelengkapan berkas, dan status verifikasi pendaftar"
       />
+      <BackLink label="Kembali ke Antrean Pendaftaran" to="/pendaftaran" />
 
       <div className="grid gap-6 lg:grid-cols-3">
         <div className="space-y-6 lg:col-span-2">

@@ -1,7 +1,7 @@
 import { useMemo } from 'react';
 import DataTable, { type DataTableColumn } from '../../components/ui/DataTable';
 import StatusBadge from '../../components/ui/StatusBadge';
-import { Button, RoleTag } from '../../components/ui';
+import { Button } from '../../components/ui';
 import { assetUrl } from '../../lib/api/client';
 import { initials } from '../../lib/format';
 import type { ServerInstructor } from '../../lib/api/types';
@@ -51,13 +51,12 @@ export default function PelatihTable({
       },
       {
         key: 'phone',
-        header: 'Kontak',
+        header: 'No. Telepon',
         width: '24%',
         render: (r) => (
-          <div className="text-xs">
-            <span className="font-medium text-[#1D3557] block">{r.phone || '-'}</span>
-            <RoleTag role="instructor">Pelatih</RoleTag>
-          </div>
+          <span className="text-xs font-medium text-[#1D3557] tabular-nums">
+            {r.phone || '-'}
+          </span>
         ),
       },
       {

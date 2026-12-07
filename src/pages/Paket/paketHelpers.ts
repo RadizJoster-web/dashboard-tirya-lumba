@@ -3,14 +3,6 @@ import type { ServerPackage } from '../../lib/api/types';
 export type AgeCategory = 'ALL' | 'ANAK' | 'DEWASA';
 export type ConfigFilter = 'ALL' | 'CONFIGURED' | 'EMPTY';
 
-export interface PackagePreset {
-  label: string;
-  type: string;
-  ageCategory: AgeCategory;
-  sessionCount: number;
-  registrationFee: number;
-}
-
 export const PACKAGE_TYPES = [
   { value: 'Reguler', label: 'Reguler', hint: '2–7 murid / pelatih' },
   { value: 'Privat', label: 'Privat', hint: '1 murid : 1 pelatih' },
@@ -22,14 +14,6 @@ export const AGE_CATEGORIES: Array<{ value: AgeCategory; label: string; short: s
   { value: 'ALL', label: 'Semua Usia', short: 'Semua Usia' },
   { value: 'ANAK', label: 'Anak (< 15 thn)', short: 'Anak' },
   { value: 'DEWASA', label: 'Dewasa (≥ 15 thn)', short: 'Dewasa' },
-];
-
-export const QUICK_ADD_PRESETS: PackagePreset[] = [
-  { label: 'Reguler Umum', type: 'Reguler', ageCategory: 'ALL', sessionCount: 4, registrationFee: 100000 },
-  { label: 'Reguler Anak', type: 'Reguler', ageCategory: 'ANAK', sessionCount: 4, registrationFee: 100000 },
-  { label: 'Reguler Dewasa', type: 'Reguler', ageCategory: 'DEWASA', sessionCount: 4, registrationFee: 100000 },
-  { label: 'Privat 1-on-1', type: 'Privat', ageCategory: 'ALL', sessionCount: 4, registrationFee: 100000 },
-  { label: 'Atlit / Prestasi', type: 'Atlit', ageCategory: 'ALL', sessionCount: 16, registrationFee: 500000 },
 ];
 
 const TYPE_ORDER: Record<string, number> = {

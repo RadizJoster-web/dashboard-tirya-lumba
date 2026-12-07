@@ -62,46 +62,59 @@ export default function LocationGroupList({
         </button>
       </div>
 
-      {groups.map((group) => {
-        const isOpen = Boolean(openGroups[group.name]);
-        return (
-          <details
-            key={group.name}
-            open={isOpen}
-            className="rounded-2xl border border-gray-200 bg-white shadow-2xs transition-colors hover:border-[#00B4D8] overflow-hidden"
-          >
-            <summary
-              onClick={(e) => {
-                e.preventDefault();
-                toggleOne(group.name);
-              }}
-              className="flex items-center justify-between gap-3 px-4 sm:px-5 py-3.5 cursor-pointer select-none list-none [&::-webkit-details-marker]:hidden"
-            >
-              <div className="flex items-center gap-2.5 min-w-0">
-                <ChevronRight
-                  size={16}
-                  className={`shrink-0 text-slate-400 transition-transform duration-200 ${
-                    isOpen ? 'rotate-90 text-[#0077B6]' : ''
-                  }`}
-                />
-                <span className="font-display text-sm sm:text-base font-bold text-[#1D3557] truncate">
-                  {group.name}
+      <div className="rounded-2xl border border-gray-200 bg-white shadow-2xs overflow-hidden divide-y divide-gray-200">
+        {groups.map((group) => {
+          const isOpen = Boolean(openGroups[group.name]);
+          return (
+            <section key={group.name}>
+              <button
+                type="button"
+                aria-expanded={isOpen}
+                onClick={() => toggleOne(group.name)}
+                className="group flex w-full items-center justify-between gap-3 px-4 sm:px-5 py-3.5 text-left cursor-pointer select-none transition-colors duration-300 hover:bg-slate-50/70"
+              >
+                <div className="flex items-center gap-2.5 min-w-0">
+                  <ChevronRight
+                    size={16}
+                    className={`shrink-0 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                      isOpen
+                        ? 'rotate-90 text-[#0077B6]'
+                        : 'text-slate-400 group-hover:text-[#0077B6]'
+                    }`}
+                  />
+                  <span
+                    className={`font-display text-sm sm:text-base font-bold truncate transition-colors duration-300 ${
+                      isOpen
+                        ? 'text-[#0077B6]'
+                        : 'text-[#1D3557] group-hover:text-[#0077B6]'
+                    }`}
+                  >
+                    {group.name}
+                  </span>
+                  <span className="shrink-0 rounded-full bg-slate-100 px-2.5 py-0.5 text-[11px] font-semibold text-slate-600 tabular-nums">
+                    {group.items.length} Kolam
+                  </span>
+                </div>
+                <span className="text-xs font-medium text-slate-400 group-hover:text-[#0077B6] transition-colors duration-300 shrink-0">
+                  {isOpen ? 'Sembunyikan' : 'Lihat daftar'}
                 </span>
-                <span className="shrink-0 rounded-full bg-slate-100 px-2.5 py-0.5 text-[11px] font-semibold text-slate-600 tabular-nums">
-                  {group.items.length} Kolam
-                </span>
-              </div>
-              <span className="text-xs font-medium text-slate-400 shrink-0">
-                {isOpen ? 'Sembunyikan' : 'Lihat daftar'}
-              </span>
-            </summary>
+              </button>
 
-            <div className="border-t border-gray-100 p-3 sm:p-4 bg-slate-50/40">
-              <DataTable columns={columns} rows={group.items} rowKey={(l) => l.id} />
-            </div>
-          </details>
-        );
-      })}
+              <div
+                className={`grid transition-[grid-template-rows,opacity] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                  isOpen ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'
+                }`}
+              >
+                <div className="overflow-hidden min-h-0">
+                  <div className="border-t border-gray-100 p-3 sm:p-4 bg-slate-50/40">
+                    <DataTable columns={columns} rows={group.items} rowKey={(l) => l.id} />
+                  </div>
+                </div>
+              </div>
+            </section>
+          );
+        })}
+      </div>
     </div>
   );
 }

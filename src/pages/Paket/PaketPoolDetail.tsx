@@ -1,12 +1,11 @@
 import { useState } from 'react';
-import { ArrowLeft, Plus } from 'lucide-react';
-import { Button } from '../../components/ui';
+import { Plus } from 'lucide-react';
+import { BackLink, Button } from '../../components/ui';
 import type { ServerPackage } from '../../lib/api/types';
 import PaketCardItem from './PaketCardItem';
 import PaketDeleteModal from './PaketDeleteModal';
 import PaketFormModal from './PaketFormModal';
 import PaketTicketBanner from './PaketTicketBanner';
-import { QUICK_ADD_PRESETS, type PackagePreset } from './paketHelpers';
 import type { EnrichedPoolLocation, PackagePayload } from './usePaketData';
 
 interface PaketPoolDetailProps {
@@ -25,31 +24,21 @@ export default function PaketPoolDetail({
 }: PaketPoolDetailProps) {
   const [modalOpen, setModalOpen] = useState(false);
   const [editingPkg, setEditingPkg] = useState<ServerPackage | null>(null);
-  const [activePreset, setActivePreset] = useState<PackagePreset | null>(null);
   const [deletingPkg, setDeletingPkg] = useState<ServerPackage | null>(null);
 
   const packages = location.packages;
 
-  function openCreate(preset: PackagePreset | null = null) {
-    setEditingPkg(null);
-    setActivePreset(preset);
-    setModalOpen(true);
-  }
-
   return (
     <div className="space-y-5">
+      <BackLink label="Kembali ke Daftar Kolam" onClick={onBack} />
+
       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 rounded-2xl border border-gray-200 bg-white p-4 sm:p-5 shadow-2xs">
-        <div className="flex items-start sm:items-center gap-3 min-w-0">
-          <Button variant="secondary" size="sm" onClick={onBack} className="shrink-0">
-            <ArrowLeft size={14} /> Semua Kolam
-          </Button>
-          <div className="min-w-0">
-            <h3 className="font-display text-lg font-bold text-[#1D3557] truncate">{location.name}</h3>
-            <p className="mt-0.5 text-xs text-slate-500 truncate">
-              {location.resolvedAreaName} · {location.category || 'Kolam Mitra'} ·{' '}
-              <strong className="text-[#1D3557]">{packages.length} paket aktif</strong>
-            </p>
-          </div>
+        <div className="min-w-0">
+          <h3 className="font-display text-lg font-bold text-[#1D3557] truncate">{location.name}</h3>
+          <p className="mt-0.5 text-xs text-slate-500 truncate">
+            {location.resolvedAreaName} · {location.category || 'Kolam Mitra'} ·{' '}
+            <strong className="text-[#1D3557]">{packages.length} paket aktif</strong>
+          </p>
         </div>
 
         <div className="flex flex-wrap items-center gap-2.5 shrink-0">
@@ -67,7 +56,7 @@ export default function PaketPoolDetail({
             ))}
           </select>
 
-          <Button variant="primary" size="sm" onClick={() => openCreate(null)}>
+          <Button variant="primary" size="sm" onClick={() => { setEditingPkg(null); setModalOpen(true); }}>
             <Plus size={14} /> Tambah Paket
           </Button>
         </div>
@@ -80,25 +69,11 @@ export default function PaketPoolDetail({
         onSave={onSaveTicketInfo}
       />
 
-      <div className="flex flex-wrap items-center gap-2 rounded-xl border border-gray-200 bg-white px-4 py-3">
-        <span className="text-xs font-semibold text-slate-500 mr-1">Pintasan Tambah:</span>
-        {QUICK_ADD_PRESETS.map((preset) => (
-          <button
-            key={preset.label}
-            type="button"
-            onClick={() => openCreate(preset)}
-            className="rounded-lg border border-gray-200 bg-slate-50 px-2.5 py-1 text-xs font-semibold text-[#1D3557] hover:bg-white hover:border-[#00B4D8] hover:text-[#0077B6] transition-colors cursor-pointer"
-          >
-            + {preset.label}
-          </button>
-        ))}
-      </div>
-
       {packages.length === 0 ? (
         <div className="rounded-2xl border border-dashed border-gray-200 bg-white p-10 text-center space-y-2">
           <p className="font-display text-sm font-bold text-[#1D3557]">Belum ada paket kursus di kolam ini</p>
           <p className="text-xs text-slate-500 max-w-md mx-auto">
-            Pilih salah satu pintasan di atas atau klik Tambah Paket untuk mulai mengatur tarif.
+            Klik tombol Tambah Paket di atas untuk mulai mengatur tarif kursus.
           </p>
         </div>
       ) : (
@@ -108,7 +83,7 @@ export default function PaketPoolDetail({
               key={pkg.id}
               pkg={pkg}
               saving={saving}
-              onEdit={(target) => { setEditingPkg(target); setActivePreset(null); setModalOpen(true); }}
+              onEdit={(target) => { setEditingPkg(target); setModalOpen(true); }}
               onDelete={(target) => setDeletingPkg(target)}
             />
           ))}
@@ -117,19 +92,23 @@ export default function PaketPoolDetail({
 
       {modalOpen && (
         <PaketFormModal
-          locationId={location.id} locationName={location.name}
-          initial={editingPkg} preset={activePreset} saving={saving}
-          onClose={() => { setModalOpen(false); setEditingPkg(null); setActivePreset(null); }}
+          locationId={location.id}
+          locationName={location.name}
+          initial={editingPkg}
+          saving={saving}
+          onClose={() => { setModalOpen(false); setEditingPkg(null); }}
           onSubmit={async (payload) => {
             const ok = await onSavePackage(payload, editingPkg?.id);
-            if (ok) { setModalOpen(false); setEditingPkg(null); setActivePreset(null); }
+            if (ok) { setModalOpen(false); setEditingPkg(null); }
           }}
         />
       )}
 
       {deletingPkg && (
         <PaketDeleteModal
-          pkg={deletingPkg} locationName={location.name} saving={saving}
+          pkg={deletingPkg}
+          locationName={location.name}
+          saving={saving}
           onCancel={() => setDeletingPkg(null)}
           onConfirm={async () => {
             const ok = await onDeletePackage(deletingPkg.id);

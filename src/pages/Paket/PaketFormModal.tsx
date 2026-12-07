@@ -3,14 +3,13 @@ import { Button, Modal } from '../../components/ui';
 import { formatRp } from '../../lib/format';
 import type { ServerPackage } from '../../lib/api/types';
 import PaketRadioPickers from './PaketRadioPickers';
-import type { AgeCategory, PackagePreset } from './paketHelpers';
+import type { AgeCategory } from './paketHelpers';
 import type { PackagePayload } from './usePaketData';
 
 interface PaketFormModalProps {
   locationId: string;
   locationName: string;
   initial: ServerPackage | null;
-  preset?: PackagePreset | null;
   saving: boolean;
   onClose: () => void;
   onSubmit: (payload: PackagePayload) => Promise<void>;
@@ -20,18 +19,18 @@ const INPUT =
   'mt-1 block w-full rounded-xl border border-gray-200 bg-slate-50/50 px-3.5 py-2 text-xs font-semibold text-[#1D3557] focus:bg-white focus:border-[#0077B6] focus:outline-hidden focus:ring-2 focus:ring-[#00B4D8]/25 transition-colors';
 
 export default function PaketFormModal({
-  locationId, locationName, initial, preset, saving, onClose, onSubmit,
+  locationId, locationName, initial, saving, onClose, onSubmit,
 }: PaketFormModalProps) {
-  const [type, setType] = useState(initial?.type ?? preset?.type ?? 'Reguler');
+  const [type, setType] = useState(initial?.type ?? 'Reguler');
   const [ageCategory, setAgeCategory] = useState<AgeCategory>(
-    initial?.ageCategory ?? preset?.ageCategory ?? 'ALL',
+    initial?.ageCategory ?? 'ALL',
   );
   const [sessionCount, setSessionCount] = useState(
-    String(initial?.sessionCount ?? preset?.sessionCount ?? 4),
+    String(initial?.sessionCount ?? 4),
   );
   const [price, setPrice] = useState(initial ? String(initial.price) : '');
   const [registrationFee, setRegistrationFee] = useState(
-    String(initial?.registrationFee ?? preset?.registrationFee ?? 100000),
+    String(initial?.registrationFee ?? 100000),
   );
   const [description, setDescription] = useState(initial?.description ?? '');
   const [priceError, setPriceError] = useState('');
