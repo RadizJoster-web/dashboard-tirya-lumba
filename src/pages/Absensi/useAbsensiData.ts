@@ -74,7 +74,7 @@ export function useAbsensiData() {
     return list.filter((c) => !lokasi || c.lokasi === lokasi);
   }, [rawClasses, admin, lokasi]);
 
-  const loading = historyLoading || classesLoading;
+  const loading = (historyLoading && history === null) || (classesLoading && rawClasses === null);
 
   async function submitClassAttendance(
     cls: ClassScheduleItem,

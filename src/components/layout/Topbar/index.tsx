@@ -12,6 +12,7 @@ interface TopbarProps {
 
 const ROUTE_TITLES: Record<string, string> = {
   '/overview': 'Dashboard Overview',
+  '/monitoring': 'Monitoring Kuota',
   '/pendaftaran': 'Antrean Pendaftaran',
   '/siswa': 'Data Siswa & Murid',
   '/pelatih': 'Data Guru & Pelatih',
@@ -23,6 +24,14 @@ const ROUTE_TITLES: Record<string, string> = {
   '/profil': 'Profil Pengguna',
 };
 
+function resolvePageTitle(pathname: string): string {
+  if (ROUTE_TITLES[pathname]) return ROUTE_TITLES[pathname];
+  if (pathname.startsWith('/pendaftaran/')) return 'Detail Pendaftaran';
+  if (pathname.startsWith('/siswa/')) return 'Detail Siswa';
+  if (pathname.startsWith('/pelatih/')) return 'Detail Pelatih';
+  return 'Dashboard';
+}
+
 export default function Topbar({ user, onLogout }: TopbarProps) {
   const admin = user.role === 'admin';
   const navigate = useNavigate();
@@ -31,7 +40,7 @@ export default function Topbar({ user, onLogout }: TopbarProps) {
   const [confirmLogout, setConfirmLogout] = useState(false);
   const profileRef = useRef<HTMLButtonElement>(null);
 
-  const currentTitle = ROUTE_TITLES[location.pathname] ?? 'Dashboard';
+  const currentTitle = resolvePageTitle(location.pathname);
 
   useEffect(() => {
     if (!profileOpen) return;

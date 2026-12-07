@@ -6,7 +6,7 @@ import { apiGet, assetUrl } from '../../lib/api/client';
 import { Button } from '../../components/ui';
 import StatusBadge from '../../components/ui/StatusBadge';
 import { RouteLoading } from '../../components/loading';
-import { initials } from '../../lib/format';
+import { formatWaUrl, initials } from '../../lib/format';
 import type { ServerInstructorDetail } from '../../lib/api/types';
 import {
   PelatihQualificationsCard,
@@ -104,7 +104,7 @@ export default function PelatihDetail() {
               </span>
               {detail.phone && (
                 <a
-                  href={`https://wa.me/${detail.phone.replace(/\D/g, '')}`}
+                  href={formatWaUrl(detail.phone)}
                   target="_blank"
                   rel="noreferrer"
                   className="rounded-full bg-emerald-50 px-2 py-0.5 text-[11px] font-semibold text-emerald-700 hover:bg-emerald-100 border border-emerald-200"

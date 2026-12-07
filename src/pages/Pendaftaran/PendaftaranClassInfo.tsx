@@ -60,7 +60,9 @@ export const PendaftaranStudentClassInfo: React.FC<{
           </span>
           <p className="mt-1 font-bold text-[#0077B6]">
             {detail.location?.name
-              ? `Kolam Renang ${detail.location.name}`
+              ? detail.location.name.toLowerCase().startsWith('kolam')
+                ? detail.location.name
+                : `Kolam Renang ${detail.location.name}`
               : detail.lokasi || '-'}
           </p>
         </div>

@@ -3,7 +3,7 @@ import Modal from '../../components/ui/Modal';
 import { Button, RoleTag } from '../../components/ui';
 import StatusBadge from '../../components/ui/StatusBadge';
 import { assetUrl } from '../../lib/api/client';
-import { initials } from '../../lib/format';
+import { formatWaUrl, initials } from '../../lib/format';
 import type { ServerSiswa } from '../../lib/api/types';
 
 interface SiswaDetailModalProps {
@@ -49,7 +49,7 @@ export default function SiswaDetailModal({ detail, onClose }: SiswaDetailModalPr
               <StatusBadge active={detail.aktif} />
               {detail.telp && (
                 <a
-                  href={`https://wa.me/${detail.telp.replace(/\D/g, '')}`}
+                  href={formatWaUrl(detail.telp)}
                   target="_blank"
                   rel="noreferrer"
                   className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-semibold text-emerald-700 border border-emerald-200 hover:bg-emerald-100 transition-colors"

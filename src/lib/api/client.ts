@@ -99,10 +99,10 @@ export async function apiRequest<T>(
   if (allowRawResponse && typeof body === 'object' && body !== null) {
     return body as T;
   }
-  if (init?.method !== 'DELETE') {
-    throw new ApiError(body.message ?? `Permintaan gagal (${res.status}).`, res.status);
+  if (body.success === true || init?.method === 'DELETE') {
+    return body as T;
   }
-  return undefined as T;
+  throw new ApiError(body.message ?? `Permintaan gagal (${res.status}).`, res.status);
 }
 
 export function apiGet<T>(path: string): Promise<T> {

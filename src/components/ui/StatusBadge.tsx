@@ -57,7 +57,13 @@ export default function StatusBadge({
     dotColor = 'bg-[#00B4D8]';
   }
 
-  const displayLabel = label ?? resolvedStatus ?? (active ? 'Aktif' : 'Non-Aktif');
+  const STATUS_LABEL_MAP: Record<string, string> = {
+    pending: 'Menunggu',
+    approved: 'Disetujui',
+    rejected: 'Ditolak',
+  };
+  const displayLabel =
+    label ?? STATUS_LABEL_MAP[normalized] ?? resolvedStatus ?? (active ? 'Aktif' : 'Non-Aktif');
 
   return (
     <span

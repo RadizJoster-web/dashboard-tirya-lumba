@@ -4,7 +4,7 @@ import { SkeletonDetail } from '../../components/loading';
 import StatusBadge from '../../components/ui/StatusBadge';
 import { Button, RoleTag } from '../../components/ui';
 import { assetUrl } from '../../lib/api/client';
-import { initials } from '../../lib/format';
+import { formatWaUrl, initials } from '../../lib/format';
 import type { ServerInstructorDetail } from '../../lib/api/types';
 
 interface PelatihDetailModalProps {
@@ -75,7 +75,7 @@ export default function PelatihDetailModal({
                 <StatusBadge active={detail.isActive} />
                 {detail.phone && (
                   <a
-                    href={`https://wa.me/${detail.phone.replace(/\D/g, '')}`}
+                    href={formatWaUrl(detail.phone)}
                     target="_blank"
                     rel="noreferrer"
                     className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-semibold text-emerald-700 border border-emerald-200 hover:bg-emerald-100 transition-colors"

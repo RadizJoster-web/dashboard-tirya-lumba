@@ -5,7 +5,7 @@ import { ArrowLeft, Mail, Phone } from 'lucide-react';
 import { apiGet, assetUrl } from '../../lib/api/client';
 import { RouteLoading } from '../../components/loading';
 import StatusBadge from '../../components/ui/StatusBadge';
-import { initials } from '../../lib/format';
+import { formatWaUrl, initials } from '../../lib/format';
 import type { ServerSiswaDetail } from './siswaDetailTypes';
 import {
   SiswaPersonalInfoCard,
@@ -107,7 +107,7 @@ export default function SiswaDetail() {
               </span>
               {detail.phone && (
                 <a
-                  href={`https://wa.me/${detail.phone.replace(/\D/g, '')}`}
+                  href={formatWaUrl(detail.phone)}
                   target="_blank"
                   rel="noreferrer"
                   className="rounded-full bg-emerald-50 px-2 py-0.5 text-[11px] font-semibold text-emerald-700 hover:bg-emerald-100 border border-emerald-200"

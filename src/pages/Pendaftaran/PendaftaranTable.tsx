@@ -24,7 +24,7 @@ export default function PendaftaranTable({
       {
         key: 'name',
         header: 'Pendaftar',
-        width: '32%',
+        width: '26%',
         primary: true,
         render: (r) => {
           const photo = assetUrl(r.profilePictureUrl ?? undefined);
@@ -105,20 +105,20 @@ export default function PendaftaranTable({
       {
         key: 'aksi',
         header: 'Aksi',
-        width: '18%',
+        width: '24%',
         asActions: true,
         render: (r) => (
-          <div className="flex items-center gap-1.5">
+          <div className="flex flex-wrap items-center gap-1">
             <Button variant="ghost" size="sm" onClick={() => onDetail(r.id)}>
               Detail
             </Button>
             {r.status === 'PENDING' && onApprove && (
-              <Button variant="primary" size="sm" disabled={actionLoading} onClick={() => onApprove(r.id)} title="Setujui pendaftaran" className="hidden xl:inline-flex">
+              <Button variant="primary" size="sm" disabled={actionLoading} onClick={() => onApprove(r.id)} title="Setujui pendaftaran" className="hidden 2xl:inline-flex">
                 Setujui
               </Button>
             )}
             {r.status === 'PENDING' && onReject && (
-              <Button variant="danger" size="sm" disabled={actionLoading} onClick={() => onReject(r)} title="Tolak pendaftaran" className="hidden xl:inline-flex">
+              <Button variant="danger" size="sm" disabled={actionLoading} onClick={() => onReject(r)} title="Tolak pendaftaran" className="hidden 2xl:inline-flex">
                 Tolak
               </Button>
             )}

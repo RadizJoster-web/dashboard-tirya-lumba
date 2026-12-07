@@ -17,3 +17,9 @@ export const HARI = ['Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu', 'Ming
 export function formatRp(n: number): string {
   return `Rp ${n.toLocaleString('id-ID')}`;
 }
+
+export function formatWaUrl(phone: string): string {
+  const digits = phone.replace(/\D/g, '');
+  const normalized = digits.startsWith('0') ? `62${digits.slice(1)}` : digits;
+  return `https://wa.me/${normalized}`;
+}
