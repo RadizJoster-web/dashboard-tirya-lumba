@@ -87,8 +87,20 @@ export default function PendaftaranTable({
       {
         key: 'status',
         header: 'Status Verifikasi',
-        width: '15%',
-        render: (r) => <StatusBadge status={r.status ?? 'PENDING'} />,
+        width: '18%',
+        render: (r) => (
+          <div className="space-y-1">
+            <StatusBadge status={r.status ?? 'PENDING'} />
+            {r.status === 'REJECTED' && r.rejectionReason && (
+              <p
+                className="text-[11px] text-rose-600 line-clamp-2 max-w-[180px]"
+                title={r.rejectionReason}
+              >
+                {r.rejectionReason}
+              </p>
+            )}
+          </div>
+        ),
       },
       {
         key: 'aksi',
@@ -97,34 +109,16 @@ export default function PendaftaranTable({
         asActions: true,
         render: (r) => (
           <div className="flex items-center gap-1.5">
-            <Button
-              variant="ghost"
-              size="sm"
-              onClick={() => onDetail(r.id)}
-            >
+            <Button variant="ghost" size="sm" onClick={() => onDetail(r.id)}>
               Detail
             </Button>
-            {onApprove && (
-              <Button
-                variant="primary"
-                size="sm"
-                disabled={actionLoading}
-                onClick={() => onApprove(r.id)}
-                title="Setujui pendaftaran"
-                className="hidden xl:inline-flex"
-              >
+            {r.status === 'PENDING' && onApprove && (
+              <Button variant="primary" size="sm" disabled={actionLoading} onClick={() => onApprove(r.id)} title="Setujui pendaftaran" className="hidden xl:inline-flex">
                 Setujui
               </Button>
             )}
-            {onReject && (
-              <Button
-                variant="danger"
-                size="sm"
-                disabled={actionLoading}
-                onClick={() => onReject(r)}
-                title="Tolak pendaftaran"
-                className="hidden xl:inline-flex"
-              >
+            {r.status === 'PENDING' && onReject && (
+              <Button variant="danger" size="sm" disabled={actionLoading} onClick={() => onReject(r)} title="Tolak pendaftaran" className="hidden xl:inline-flex">
                 Tolak
               </Button>
             )}

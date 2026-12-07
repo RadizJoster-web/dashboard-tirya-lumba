@@ -5,11 +5,11 @@ import { useResource } from '../../lib/api/cache';
 import type { ServerRegistration, ServerRegistrationDetail } from '../../lib/api/types';
 
 const fetchRegistrations = (): Promise<ServerRegistration[]> =>
-  apiGet<ServerRegistration[]>('/register?status=PENDING');
+  apiGet<ServerRegistration[]>('/register?status=ALL');
 
 export function usePendaftaranData() {
   const { data, loading: isLoading, reload } = useResource(
-    '/register?status=PENDING',
+    '/register?status=ALL',
     fetchRegistrations,
   );
 
