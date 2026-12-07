@@ -51,7 +51,10 @@ export default function LocationGroupList({
 
   return (
     <div className="space-y-3">
-      <div className="flex justify-end">
+      <div className="flex items-center justify-between gap-2 px-1">
+        <span className="text-xs font-semibold text-slate-500">
+          Daftar Kolam per Area
+        </span>
         <button
           type="button"
           aria-expanded={allExpanded}

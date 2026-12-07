@@ -1,10 +1,10 @@
 import { useState } from 'react';
 import type { FormEvent } from 'react';
+import { Plus } from 'lucide-react';
 import { toast } from 'sonner';
 import { LokasiLoading } from '../../components/loading';
-import { PageHeader } from '../../components/ui';
+import { Button, PageHeader } from '../../components/ui';
 import type { ServerArea, ServerLocation } from '../../lib/api/types';
-import LokasiHeader from './LokasiHeader';
 import LocationGroupList from './LocationGroupList';
 import LocationFormModal from './LocationFormModal';
 import type { LocationFormState } from './LocationFormModal';
@@ -43,12 +43,7 @@ export default function Lokasi() {
       mapUrl: String(fd.get('mapUrl') ?? '').trim(),
       imageUrl: String(fd.get('imageUrl') ?? '').trim() || null,
     };
-    if (
-      !payload.name ||
-      !payload.areaId ||
-      !payload.category ||
-      !payload.mapUrl
-    ) {
+    if (!payload.name || !payload.areaId || !payload.category || !payload.mapUrl) {
       toast.error('Nama, area, kategori, dan map URL wajib diisi.', {
         style: { color: '#B3341F' },
       });
@@ -57,25 +52,19 @@ export default function Lokasi() {
 
     const id = form.kind === 'edit' ? form.row.id : undefined;
     const ok = await saveLocation(payload, id);
-    if (ok) {
-      setForm(null);
-    }
+    if (ok) setForm(null);
   }
 
   async function handleDeleteLocation() {
     if (!deleteTarget) return;
     const ok = await deleteLocation(deleteTarget.id);
-    if (ok) {
-      setDeleteTarget(null);
-    }
+    if (ok) setDeleteTarget(null);
   }
 
   async function handleDeleteArea() {
     if (!deleteAreaTarget) return;
     const ok = await deleteArea(deleteAreaTarget.id);
-    if (ok) {
-      setDeleteAreaTarget(null);
-    }
+    if (ok) setDeleteAreaTarget(null);
   }
 
   if (isLoading) {
@@ -86,27 +75,35 @@ export default function Lokasi() {
     <div className="space-y-6 pb-10">
       <PageHeader
         title="Wilayah & Lokasi Kolam"
-        subtitle="Kelola wilayah operasional dan daftar kolam renang mitra di setiap area"
+        subtitle="Kelola lokasi kolam renang mitra dan daftar wilayah operasional"
+        actions={
+          <Button onClick={() => setForm({ kind: 'add' })} size="sm">
+            <Plus size={14} />
+            Tambah Lokasi Kolam
+          </Button>
+        }
       />
 
-      <AreaFormSection
-        areas={areas}
-        savingArea={savingArea}
-        onAddArea={(name) => saveArea(name)}
-        onEditArea={(area) => setEditAreaTarget(area)}
-        onDeleteArea={(area) => setDeleteAreaTarget(area)}
-      />
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div className="lg:col-span-8 min-w-0">
+          <LocationGroupList
+            groups={groups}
+            onEdit={(location) => setForm({ kind: 'edit', row: location })}
+            onDelete={(location) => setDeleteTarget(location)}
+          />
+        </div>
 
-      <div className="space-y-3">
-        <LokasiHeader onAddClick={() => setForm({ kind: 'add' })} />
-        <LocationGroupList
-          groups={groups}
-          onEdit={(location) => setForm({ kind: 'edit', row: location })}
-          onDelete={(location) => setDeleteTarget(location)}
-        />
+        <div className="lg:col-span-4 min-w-0">
+          <AreaFormSection
+            areas={areas}
+            savingArea={savingArea}
+            onAddArea={(name) => saveArea(name)}
+            onEditArea={(area) => setEditAreaTarget(area)}
+            onDeleteArea={(area) => setDeleteAreaTarget(area)}
+          />
+        </div>
       </div>
 
-      {/* Modals untuk Lokasi */}
       <LocationFormModal
         form={form}
         areas={areas}
@@ -123,7 +120,6 @@ export default function Lokasi() {
         onConfirm={() => void handleDeleteLocation()}
       />
 
-      {/* Modals untuk Area */}
       <AreaEditModal
         area={editAreaTarget}
         saving={savingArea}
