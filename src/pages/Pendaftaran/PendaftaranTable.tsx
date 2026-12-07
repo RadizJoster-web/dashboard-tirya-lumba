@@ -67,7 +67,7 @@ export default function PendaftaranTable({
       {
         key: 'type',
         header: 'Jenis',
-        width: '15%',
+        width: '14%',
         render: (r) => (
           <RoleTag role={r.type === 'NEW_INSTRUCTOR' ? 'instructor' : 'student'}>
             {r.type === 'NEW_INSTRUCTOR' ? 'Pelatih Baru' : 'Murid Baru'}
@@ -77,7 +77,7 @@ export default function PendaftaranTable({
       {
         key: 'lokasi',
         header: 'Lokasi Kolam',
-        width: '20%',
+        width: '19%',
         render: (r) => (
           <span className="text-xs font-medium text-slate-600 line-clamp-2">
             {r.lokasi || 'Belum dipilih'}
@@ -87,7 +87,7 @@ export default function PendaftaranTable({
       {
         key: 'status',
         header: 'Status Verifikasi',
-        width: '18%',
+        width: '17%',
         render: (r) => (
           <div className="space-y-1">
             <StatusBadge status={r.status ?? 'PENDING'} />

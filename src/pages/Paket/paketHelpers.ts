@@ -65,31 +65,15 @@ export function ageShortLabel(cat?: string): string {
   return '';
 }
 
-export function getPackageTheme(type: string) {
+export function getPackageBadgeClass(type: string): string {
   switch (type) {
     case 'Privat':
-      return {
-        badge: 'bg-indigo-50 text-indigo-700 border-indigo-200',
-        accent: 'border-l-indigo-500',
-        dot: 'bg-indigo-500',
-      };
+      return 'bg-indigo-50 text-indigo-700';
     case 'Atlit':
-      return {
-        badge: 'bg-amber-50 text-amber-800 border-amber-200',
-        accent: 'border-l-amber-500',
-        dot: 'bg-amber-500',
-      };
+      return 'bg-amber-50 text-amber-800';
     case 'Ektrakurikuler':
-      return {
-        badge: 'bg-emerald-50 text-emerald-700 border-emerald-200',
-        accent: 'border-l-emerald-500',
-        dot: 'bg-emerald-500',
-      };
+      return 'bg-emerald-50 text-emerald-700';
     default:
-      return {
-        badge: 'bg-sky-50 text-[#0077B6] border-sky-200',
-        accent: 'border-l-[#0077B6]',
-        dot: 'bg-[#0077B6]',
-      };
+      return 'bg-[#E0FBFC] text-[#0077B6]';
   }
 }

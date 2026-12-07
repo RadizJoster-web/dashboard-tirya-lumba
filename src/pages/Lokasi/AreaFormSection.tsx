@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import type { FormEvent } from 'react';
-import { MapPin, Pencil, Trash2, Plus } from 'lucide-react';
+import { Pencil, Plus, Trash2 } from 'lucide-react';
 import { Button } from '../../components/ui';
 import type { ServerArea } from '../../lib/api/types';
 
@@ -30,24 +30,23 @@ export default function AreaFormSection({
   }
 
   return (
-    <section className="anim-enter mb-8 rounded-xl border border-gray-200 bg-white p-4 sm:p-5 shadow-2xs">
-      <div className="flex items-center gap-3">
-        <div className="grid h-9 w-9 place-items-center rounded-lg bg-[#E0FBFC] text-[#0077B6] border border-[#00B4D8]/20">
-          <MapPin size={18} aria-hidden="true" />
-        </div>
-        <div>
-          <h3 className="font-display text-base font-bold text-[#1D3557]">
-            Master Area & Wilayah Operasional
-          </h3>
-          <p className="text-xs text-slate-500 font-normal">
-            Kelola data kota/wilayah operasional sebelum mendaftarkan titik kolam renang
-          </p>
-        </div>
+    <section className="anim-enter rounded-2xl border border-gray-200 bg-white p-4 sm:p-5 shadow-2xs">
+      <div>
+        <h3 className="font-display text-base font-bold text-[#1D3557]">
+          Master Area &amp; Wilayah Operasional
+        </h3>
+        <p className="mt-0.5 text-xs text-slate-500 font-normal">
+          Kelola data kota/wilayah operasional sebelum mendaftarkan titik kolam renang
+        </p>
       </div>
 
       <form onSubmit={handleSubmit} className="mt-4 flex flex-col gap-2.5 sm:flex-row sm:items-center">
         <div className="flex-1">
+          <label htmlFor="new-area-input" className="sr-only">
+            Nama area atau kota baru
+          </label>
           <input
+            id="new-area-input"
             type="text"
             name="name"
             value={areaName}
@@ -57,7 +56,7 @@ export default function AreaFormSection({
             required
             minLength={2}
             maxLength={50}
-            className="block w-full rounded-lg border border-gray-300 bg-white px-3.5 py-2 text-xs font-medium text-[#1D3557] focus:border-[#00B4D8] focus:outline-none focus:ring-2 focus:ring-[#00B4D8]/30 transition-all"
+            className="block w-full rounded-xl border border-gray-200 bg-slate-50/60 px-3.5 py-2 text-xs font-medium text-[#1D3557] focus:bg-white focus:border-[#0077B6] focus:outline-none focus:ring-2 focus:ring-[#00B4D8]/25 transition-all"
           />
         </div>
         <Button
@@ -66,15 +65,15 @@ export default function AreaFormSection({
           disabled={savingArea || !areaName.trim()}
           className="shrink-0 h-[38px]"
         >
-          <Plus size={14} className="mr-1" />
+          <Plus size={14} />
           {savingArea ? 'Menyimpan…' : 'Tambah Area'}
         </Button>
       </form>
 
       <div className="mt-4 border-t border-gray-100 pt-3.5">
-        <div className="mb-2.5 flex items-center justify-between text-xs font-semibold tracking-wider text-slate-400 uppercase">
-          <span>Area Terdaftar ({areas.length})</span>
-        </div>
+        <span className="mb-2.5 block text-xs font-semibold tracking-wider text-slate-400 uppercase">
+          Area Terdaftar ({areas.length})
+        </span>
 
         {areas.length === 0 ? (
           <div className="rounded-xl border border-dashed border-gray-200 bg-slate-50/50 p-4 text-center text-xs text-slate-400">
@@ -87,16 +86,15 @@ export default function AreaFormSection({
               return (
                 <div
                   key={area.id}
-                  className="group inline-flex items-center gap-2 rounded-lg border border-gray-200 bg-slate-50/70 px-3 py-1.5 text-xs transition-colors hover:bg-white hover:shadow-2xs"
+                  className="group inline-flex items-center gap-2 rounded-lg border border-gray-200 bg-slate-50/70 px-3 py-1.5 text-xs transition-colors hover:bg-white hover:border-[#00B4D8]"
                 >
                   <span className="font-semibold text-[#1D3557]">{area.name}</span>
                   <span
-                    className={`rounded-full px-2 py-0.2 text-[10px] font-bold ${
+                    className={`rounded-full px-2 py-0.5 text-[10px] font-bold ${
                       locationCount > 0
                         ? 'bg-[#E0FBFC] text-[#0077B6]'
                         : 'bg-gray-200/60 text-slate-500'
                     }`}
-                    title={`${locationCount} kolam terdaftar di area ini`}
                   >
                     {locationCount} kolam
                   </span>

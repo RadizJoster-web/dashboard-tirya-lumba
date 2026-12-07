@@ -7,17 +7,17 @@ interface LokasiHeaderProps {
 
 export default function LokasiHeader({ onAddClick }: LokasiHeaderProps) {
   return (
-    <div className="mb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
       <div>
-        <h3 className="font-display text-lg font-bold text-[#1D3557]">
-          Daftar Titik Kolam Renang Mitra
+        <h3 className="font-display text-base font-bold text-[#1D3557]">
+          Daftar Kolam Renang per Area
         </h3>
         <p className="mt-0.5 text-xs text-slate-500 font-normal">
-          Daftar lokasi kolam renang yang dikelompokkan berdasarkan wilayah operasional
+          Klik nama area untuk membuka atau menutup daftar lokasi kolam di dalamnya
         </p>
       </div>
       <Button onClick={onAddClick} size="sm" className="w-full sm:w-auto">
-        <Plus size={14} className="mr-1" />
+        <Plus size={14} />
         Tambah Lokasi Kolam
       </Button>
     </div>

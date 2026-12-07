@@ -2,6 +2,7 @@ import { useState } from 'react';
 import type { FormEvent } from 'react';
 import { toast } from 'sonner';
 import { LokasiLoading } from '../../components/loading';
+import { PageHeader } from '../../components/ui';
 import type { ServerArea, ServerLocation } from '../../lib/api/types';
 import LokasiHeader from './LokasiHeader';
 import LocationGroupList from './LocationGroupList';
@@ -82,8 +83,12 @@ export default function Lokasi() {
   }
 
   return (
-    <div>
-      {/* Form Input & Kelola Area / Kota diletakkan di atas Form / Kelola Lokasi Kolam */}
+    <div className="space-y-6 pb-10">
+      <PageHeader
+        title="Wilayah & Lokasi Kolam"
+        subtitle="Kelola wilayah operasional dan daftar kolam renang mitra di setiap area"
+      />
+
       <AreaFormSection
         areas={areas}
         savingArea={savingArea}
@@ -92,14 +97,14 @@ export default function Lokasi() {
         onDeleteArea={(area) => setDeleteAreaTarget(area)}
       />
 
-      {/* Bagian Master Data Lokasi Kolam Renang */}
-      <LokasiHeader onAddClick={() => setForm({ kind: 'add' })} />
-
-      <LocationGroupList
-        groups={groups}
-        onEdit={(location) => setForm({ kind: 'edit', row: location })}
-        onDelete={(location) => setDeleteTarget(location)}
-      />
+      <div className="space-y-3">
+        <LokasiHeader onAddClick={() => setForm({ kind: 'add' })} />
+        <LocationGroupList
+          groups={groups}
+          onEdit={(location) => setForm({ kind: 'edit', row: location })}
+          onDelete={(location) => setDeleteTarget(location)}
+        />
+      </div>
 
       {/* Modals untuk Lokasi */}
       <LocationFormModal

@@ -98,19 +98,19 @@ export default function CrudPage({
             width: c.width,
             primary: c.primary,
             render: (row: Record<string, unknown>) =>
-              c.render ? c.render(row[c.key]) : String(row[c.key] ?? '-'),
+              c.render ? c.render(row[c.key], row) : String(row[c.key] ?? '-'),
           })),
         ]}
         rows={rows}
         rowKey={(r) => String(r.id)}
         actionsWidth={actionsWidth}
         actions={(r) => (
-          <div className="flex items-center gap-1.5">
+          <div className="flex flex-wrap items-center gap-1.5">
             {extraActions ? extraActions(r.id) : null}
-            <Button variant="ghost" className="px-2.5 py-1 text-[13px]" onClick={() => setModal({ kind: 'edit', id: r.id })}>
+            <Button variant="ghost" size="sm" onClick={() => setModal({ kind: 'edit', id: r.id })}>
               Edit
             </Button>
-            <Button variant="danger" className="px-2.5 py-1 text-[13px]" onClick={() => setModal({ kind: 'delete', id: r.id })}>
+            <Button variant="danger" size="sm" onClick={() => setModal({ kind: 'delete', id: r.id })}>
               Hapus
             </Button>
           </div>

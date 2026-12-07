@@ -1,5 +1,4 @@
 import type { ReactNode } from 'react';
-import { Inbox } from 'lucide-react';
 import { DataTableMobileList } from './DataTableMobileList';
 
 export interface DataTableColumn<T> {
@@ -61,9 +60,6 @@ export default function DataTable<T>({
   if (rows.length === 0) {
     return (
       <div className="flex flex-col items-center justify-center rounded-xl border border-dashed border-gray-200 bg-white py-12 px-6 text-center anim-scale">
-        <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-slate-50 text-slate-400">
-          <Inbox size={24} strokeWidth={1.5} />
-        </div>
         <p className="text-sm font-medium text-slate-500">{emptyText}</p>
       </div>
     );

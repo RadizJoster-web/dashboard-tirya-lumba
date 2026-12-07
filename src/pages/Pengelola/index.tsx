@@ -67,12 +67,26 @@ export default function Pengelola() {
           },
         ]}
         columns={[
-          { key: 'nama', header: 'Nama', width: '28%', primary: true },
-          { key: 'email', header: 'Email', width: '26%' },
-          { key: 'telp', header: 'No. Telepon', width: '20%' },
-          { key: 'lokasi', header: 'Kolam Dikelola', width: '26%' },
+          {
+            key: 'nama',
+            header: 'Pengelola',
+            width: '30%',
+            primary: true,
+            render: (val, row) => (
+              <div className="min-w-0">
+                <span className="block font-semibold text-[#1D3557] truncate">
+                  {String(val ?? '-')}
+                </span>
+                <span className="block text-xs text-slate-500 truncate">
+                  {String(row?.email ?? '-')}
+                </span>
+              </div>
+            ),
+          },
+          { key: 'telp', header: 'No. Telepon', width: '18%' },
+          { key: 'lokasi', header: 'Kolam Dikelola', width: '28%' },
         ]}
-        actionsWidth="18%"
+        actionsWidth="24%"
         rows={crudRows}
         initialOf={(id) => {
           const r = crudRows.find((x) => x.id === id);
@@ -109,7 +123,7 @@ export default function Pengelola() {
           return (
             <Button
               variant="ghost"
-              className="px-2.5 py-1 text-[13px]"
+              size="sm"
               onClick={() => setDetailId(row?.serverId ?? '')}
             >
               Detail

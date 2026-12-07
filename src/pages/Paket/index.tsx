@@ -1,7 +1,6 @@
 import {
   SkeletonHeader,
   SkeletonPage,
-  SkeletonStats,
   SkeletonTable,
 } from '../../components/loading';
 import PaketHeader from './PaketHeader';
@@ -17,7 +16,6 @@ export default function Paket() {
     filteredLocations,
     stats,
     loading,
-    refreshing,
     selectedLocation,
     searchQuery,
     setSearchQuery,
@@ -28,7 +26,6 @@ export default function Paket() {
     saving,
     selectLocation,
     clearSelection,
-    reloadAll,
     savePackage,
     deletePackage,
     saveTicketInfo,
@@ -38,7 +35,6 @@ export default function Paket() {
     return (
       <SkeletonPage label="Memuat katalog harga dan paket kursus">
         <SkeletonHeader />
-        <SkeletonStats count={4} />
         <SkeletonTable rows={4} cols={3} />
       </SkeletonPage>
     );
@@ -61,10 +57,8 @@ export default function Paket() {
   return (
     <div className="space-y-5 pb-12">
       <PaketHeader
-        stats={stats}
-        showStats={!selectedLocation}
-        refreshing={refreshing}
-        onRefresh={() => void reloadAll()}
+        totalPackages={stats.totalPackages}
+        showStat={!selectedLocation}
       />
 
       {selectedLocation ? (

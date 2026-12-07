@@ -1,9 +1,8 @@
-import { useMemo } from 'react';
-import { ExternalLink, MapPin } from 'lucide-react';
-import DataTable, { type DataTableColumn } from '../../components/ui/DataTable';
-import { Button, RoleTag } from '../../components/ui';
-import { assetUrl } from '../../lib/api/client';
+import { useMemo, useState } from 'react';
+import { ChevronRight } from 'lucide-react';
+import DataTable from '../../components/ui/DataTable';
 import type { ServerLocation } from '../../lib/api/types';
+import { buildLocationColumns } from './locationColumns';
 
 interface LocationGroup {
   name: string;
@@ -21,87 +20,10 @@ export default function LocationGroupList({
   onEdit,
   onDelete,
 }: LocationGroupListProps) {
-  const columns = useMemo<DataTableColumn<ServerLocation>[]>(
-    () => [
-      {
-        key: 'name',
-        header: 'Nama Kolam Renang',
-        width: '32%',
-        primary: true,
-        render: (location) => {
-          const img = assetUrl(location.imageUrl || '');
-          return (
-            <div className="flex items-center gap-3">
-              {img ? (
-                <img
-                  src={img}
-                  alt={location.name}
-                  className="h-10 w-10 rounded-lg object-cover border border-gray-200 shadow-2xs shrink-0"
-                />
-              ) : (
-                <div className="h-10 w-10 rounded-lg bg-slate-100 border border-dashed border-gray-200 flex items-center justify-center text-slate-400 shrink-0 text-[10px] font-medium">
-                  Tanpa foto
-                </div>
-              )}
-              <span className="font-bold text-[#1D3557] text-sm block">
-                {location.name}
-              </span>
-            </div>
-          );
-        },
-      },
-      {
-        key: 'category',
-        header: 'Kategori Kerjasama',
-        width: '20%',
-        render: (location) => (
-          <RoleTag role={location.category}>
-            {location.category || 'Mitra Standar'}
-          </RoleTag>
-        ),
-      },
-      {
-        key: 'mapUrl',
-        header: 'Peta / Koordinat',
-        width: '30%',
-        render: (location) => {
-          const isSafeUrl = Boolean(
-            location.mapUrl && /^https?:\/\//i.test(location.mapUrl.trim()),
-          );
-          return isSafeUrl ? (
-            <a
-              href={location.mapUrl!}
-              target="_blank"
-              rel="noopener noreferrer"
-              title={location.mapUrl!}
-              className="inline-flex items-center gap-1.5 rounded-full bg-slate-50 px-3 py-1 text-xs font-medium text-[#0077B6] border border-gray-200 hover:bg-[#E0FBFC] hover:border-[#00B4D8] transition-colors"
-            >
-              <MapPin size={12} className="text-[#00B4D8]" />
-              Buka Google Maps
-              <ExternalLink size={11} className="text-slate-400" />
-            </a>
-          ) : (
-            <span className="text-xs text-slate-400">-</span>
-          );
-        },
-      },
-      {
-        key: 'aksi',
-        header: 'Aksi',
-        width: '18%',
-        asActions: true,
-        render: (location) => (
-          <div className="flex items-center gap-1.5">
-            <Button variant="ghost" size="sm" onClick={() => onEdit(location)}>
-              Edit
-            </Button>
-            <Button variant="danger" size="sm" onClick={() => onDelete(location)}>
-              Hapus
-            </Button>
-          </div>
-        ),
-      },
-    ],
+  const [openGroups, setOpenGroups] = useState<Record<string, boolean>>({});
+
+  const columns = useMemo(
+    () => buildLocationColumns(onEdit, onDelete),
     [onEdit, onDelete],
   );
 
@@ -116,27 +38,70 @@ export default function LocationGroupList({
     );
   }
 
+  const allExpanded = groups.every((g) => Boolean(openGroups[g.name]));
+
+  function toggleAll() {
+    const next = !allExpanded;
+    setOpenGroups(Object.fromEntries(groups.map((g) => [g.name, next])));
+  }
+
+  function toggleOne(name: string) {
+    setOpenGroups((prev) => ({ ...prev, [name]: !prev[name] }));
+  }
+
   return (
-    <div className="grid gap-6">
-      {groups.map((group) => (
-        <section key={group.name} className="space-y-2.5">
-          <div className="flex flex-wrap items-baseline justify-between gap-2 px-1">
-            <div className="flex items-center gap-2">
-              <h3 className="font-display m-0 text-base font-bold text-[#1D3557]">
-                {group.name}
-              </h3>
-              <span className="rounded-full bg-[#E0FBFC] px-2.5 py-0.5 text-xs font-semibold text-[#0077B6]">
-                {group.items.length} Kolam
+    <div className="space-y-3">
+      <div className="flex justify-end">
+        <button
+          type="button"
+          aria-expanded={allExpanded}
+          onClick={toggleAll}
+          className="text-xs font-semibold text-[#0077B6] hover:underline cursor-pointer"
+        >
+          {allExpanded ? 'Tutup Semua Area' : 'Buka Semua Area'}
+        </button>
+      </div>
+
+      {groups.map((group) => {
+        const isOpen = Boolean(openGroups[group.name]);
+        return (
+          <details
+            key={group.name}
+            open={isOpen}
+            className="rounded-2xl border border-gray-200 bg-white shadow-2xs transition-colors hover:border-[#00B4D8] overflow-hidden"
+          >
+            <summary
+              onClick={(e) => {
+                e.preventDefault();
+                toggleOne(group.name);
+              }}
+              className="flex items-center justify-between gap-3 px-4 sm:px-5 py-3.5 cursor-pointer select-none list-none [&::-webkit-details-marker]:hidden"
+            >
+              <div className="flex items-center gap-2.5 min-w-0">
+                <ChevronRight
+                  size={16}
+                  className={`shrink-0 text-slate-400 transition-transform duration-200 ${
+                    isOpen ? 'rotate-90 text-[#0077B6]' : ''
+                  }`}
+                />
+                <span className="font-display text-sm sm:text-base font-bold text-[#1D3557] truncate">
+                  {group.name}
+                </span>
+                <span className="shrink-0 rounded-full bg-slate-100 px-2.5 py-0.5 text-[11px] font-semibold text-slate-600 tabular-nums">
+                  {group.items.length} Kolam
+                </span>
+              </div>
+              <span className="text-xs font-medium text-slate-400 shrink-0">
+                {isOpen ? 'Sembunyikan' : 'Lihat daftar'}
               </span>
+            </summary>
+
+            <div className="border-t border-gray-100 p-3 sm:p-4 bg-slate-50/40">
+              <DataTable columns={columns} rows={group.items} rowKey={(l) => l.id} />
             </div>
-          </div>
-          <DataTable
-            columns={columns}
-            rows={group.items}
-            rowKey={(l) => l.id}
-          />
-        </section>
-      ))}
+          </details>
+        );
+      })}
     </div>
   );
 }

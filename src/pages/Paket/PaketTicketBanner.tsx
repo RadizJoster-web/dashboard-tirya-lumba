@@ -1,5 +1,4 @@
 import { useEffect, useState, type FormEvent } from 'react';
-import { Check, RotateCcw, Save, Ticket } from 'lucide-react';
 import { Button } from '../../components/ui';
 
 interface PaketTicketBannerProps {
@@ -37,35 +36,22 @@ export default function PaketTicketBanner({
       className="rounded-2xl border border-gray-200 bg-white p-4 sm:p-5 shadow-2xs space-y-3"
     >
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <div className="flex items-center gap-2">
-          <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#E0FBFC] text-[#0077B6]">
-            <Ticket size={15} />
-          </span>
-          <div>
-            <h3 id="ticket-banner-heading" className="font-display text-sm font-bold text-[#1D3557]">
-              Info Tiket Masuk &amp; Fasilitas Kolam
-            </h3>
-            <p id="ticket-banner-help" className="text-[11px] text-slate-500">
-              Ditampilkan pada Langkah 2 formulir pendaftaran murid di website utama.
-            </p>
-          </div>
+        <div>
+          <h3 id="ticket-banner-heading" className="font-display text-sm font-bold text-[#1D3557]">
+            Info Tiket Masuk &amp; Fasilitas Kolam
+          </h3>
+          <p id="ticket-banner-help" className="text-xs text-slate-500">
+            Ditampilkan pada Langkah 2 formulir pendaftaran murid di website utama.
+          </p>
         </div>
 
         <span
           role="status"
-          className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${
-            isDirty
-              ? 'bg-amber-50 text-amber-700 border border-amber-200'
-              : 'bg-emerald-50 text-emerald-700'
+          className={`rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${
+            isDirty ? 'bg-slate-100 text-[#1D3557]' : 'bg-emerald-50 text-emerald-700'
           }`}
         >
-          {isDirty ? (
-            'Perubahan belum disimpan'
-          ) : (
-            <>
-              <Check size={12} /> Tersimpan
-            </>
-          )}
+          {isDirty ? 'Belum disimpan' : 'Tersimpan'}
         </span>
       </div>
 
@@ -92,7 +78,7 @@ export default function PaketTicketBanner({
               disabled={saving}
               onClick={() => setDraft(savedValue)}
             >
-              <RotateCcw size={13} /> Reset
+              Reset
             </Button>
           )}
           <Button
@@ -101,7 +87,7 @@ export default function PaketTicketBanner({
             size="sm"
             disabled={saving || !isDirty}
           >
-            <Save size={13} /> {saving ? 'Menyimpan…' : 'Simpan Info'}
+            {saving ? 'Menyimpan…' : 'Simpan Info'}
           </Button>
         </div>
       </div>

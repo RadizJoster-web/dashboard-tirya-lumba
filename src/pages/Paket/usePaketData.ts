@@ -27,7 +27,7 @@ const fetchAreas = (): Promise<ServerArea[]> => apiGet<ServerArea[]>('/areas');
 export function usePaketData() {
   const { data: locData, loading: locLoading, reload: reloadLocations } = useResource('/locations', fetchLocations);
   const { data: pkgData, loading: pkgLoading, reload: reloadPackages } = useResource('/packages', fetchAllPackages);
-  const { data: areaData, reload: reloadAreas } = useResource('/areas', fetchAreas);
+  const { data: areaData } = useResource('/areas', fetchAreas);
 
   const areas = useMemo(() => areaData ?? [], [areaData]);
   const allPackages = useMemo(() => pkgData ?? [], [pkgData]);
@@ -80,10 +80,6 @@ export function usePaketData() {
     () => enrichedLocations.find((l) => l.id === selectedLocationId) ?? null,
     [enrichedLocations, selectedLocationId],
   );
-
-  const reloadAll = useCallback(async () => {
-    await Promise.all([reloadLocations(), reloadPackages(), reloadAreas()]);
-  }, [reloadLocations, reloadPackages, reloadAreas]);
 
   const savePackage = useCallback(async (payload: PackagePayload, editId?: string): Promise<boolean> => {
     setSaving(true);
@@ -146,7 +142,6 @@ export function usePaketData() {
     filteredLocations,
     stats,
     loading: (locLoading && locData === null) || (pkgLoading && pkgData === null),
-    refreshing: locLoading || pkgLoading,
     selectedLocation,
     searchQuery,
     setSearchQuery,
@@ -157,7 +152,6 @@ export function usePaketData() {
     saving,
     selectLocation: setSelectedLocationId,
     clearSelection: () => setSelectedLocationId(null),
-    reloadAll,
     savePackage,
     deletePackage,
     saveTicketInfo,

@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowLeft, ExternalLink, MapPin, Trophy, GraduationCap, Scale, Loader2 } from 'lucide-react';
+import { ArrowLeft, Loader2 } from 'lucide-react';
 import { CoachAccordionItem } from './CoachAccordionItem';
 import type { PoolCapacityItem } from '../../lib/api/types';
 
@@ -22,46 +22,40 @@ export const PoolDrillDownView: React.FC<PoolDrillDownViewProps> = ({
       : '0';
 
   return (
-    <div className="space-y-6">
-      {/* Tombol Kembali */}
+    <div className="space-y-5">
       <button
         type="button"
         onClick={onBack}
-        className="inline-flex items-center gap-2 text-xs font-semibold text-slate-500 hover:text-[#0077B6] transition-colors cursor-pointer"
+        className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-500 hover:text-[#0077B6] transition-colors cursor-pointer"
       >
-        <ArrowLeft size={15} />
+        <ArrowLeft size={14} />
         Kembali ke Katalog Kolam
       </button>
 
-      {/* Header Kolam & Kontrol Utama BUKA / TUTUP */}
-      <div className="rounded-2xl border border-gray-200 bg-white p-5 sm:p-6 shadow-2xs space-y-6">
+      <div className="rounded-2xl border border-gray-200 bg-white p-5 sm:p-6 shadow-2xs space-y-5">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-gray-100 pb-5">
           <div>
-            <div className="flex items-center gap-2 mb-1.5">
-              <span className="inline-flex items-center gap-1 rounded-md bg-slate-100 px-2 py-0.5 text-[11px] font-medium text-slate-600">
-                <MapPin size={10} /> {pool.areaName ?? 'Wilayah Umum'}
-              </span>
-              <span className="text-xs text-slate-400">• {pool.category}</span>
-            </div>
-            <h2 className="font-display text-xl sm:text-2xl font-bold text-[#1D3557]">{pool.name}</h2>
+            <p className="text-xs text-slate-500 mb-1">
+              {pool.areaName ?? 'Wilayah Umum'} · {pool.category}
+            </p>
+            <h3 className="font-display text-xl font-bold text-[#1D3557]">{pool.name}</h3>
             {pool.mapUrl && (
               <a
                 href={pool.mapUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-1 text-xs text-[#0077B6] hover:underline mt-1 font-medium"
+                className="inline-block text-xs text-[#0077B6] hover:underline mt-1 font-medium"
               >
-                Buka di Google Maps <ExternalLink size={12} />
+                Buka di Google Maps
               </a>
             )}
           </div>
 
-          {/* Tombol Aksi Utama: TOGGLE SWITCH Pendaftaran Pelatih BUKA / TUTUP */}
           <div className="flex flex-col sm:flex-row sm:items-center gap-3 bg-slate-50 p-3.5 rounded-xl border border-gray-200">
             <div className="text-xs">
-              <span className="text-slate-400 block font-medium">Status Pendaftaran Pelatih:</span>
-              <span className={`font-bold uppercase ${pool.isCoachRegistrationOpen ? 'text-emerald-700' : 'text-rose-600'}`}>
-                {pool.isCoachRegistrationOpen ? '🟢 Buka untuk Pelatih Baru' : '🔴 Tutup (Kuota Penuh)'}
+              <span className="text-slate-500 block font-medium">Status Pendaftaran Pelatih</span>
+              <span className={`font-bold ${pool.isCoachRegistrationOpen ? 'text-emerald-700' : 'text-rose-600'}`}>
+                {pool.isCoachRegistrationOpen ? 'Buka untuk Pelatih Baru' : 'Tutup (Kuota Penuh)'}
               </span>
             </div>
             <button
@@ -83,39 +77,28 @@ export const PoolDrillDownView: React.FC<PoolDrillDownViewProps> = ({
           </div>
         </div>
 
-        {/* Metrik Kolam */}
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
-          <div className="rounded-xl border border-gray-100 bg-slate-50/80 p-3.5 flex items-center gap-3">
-            <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-blue-100 text-[#0077B6] shrink-0">
-              <Trophy size={18} />
-            </div>
-            <div>
-              <span className="block text-slate-400 font-medium">Total Pelatih</span>
-              <span className="text-lg font-bold text-[#1D3557]">{pool.totalInstructors} Orang</span>
-            </div>
+          <div className="rounded-xl bg-slate-50 p-3.5">
+            <span className="block text-slate-500 font-medium">Total Pelatih</span>
+            <span className="font-display text-lg font-bold text-[#1D3557] tabular-nums">
+              {pool.totalInstructors} Orang
+            </span>
           </div>
-          <div className="rounded-xl border border-gray-100 bg-slate-50/80 p-3.5 flex items-center gap-3">
-            <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-emerald-100 text-emerald-700 shrink-0">
-              <GraduationCap size={18} />
-            </div>
-            <div>
-              <span className="block text-slate-400 font-medium">Total Murid Aktif</span>
-              <span className="text-lg font-bold text-[#1D3557]">{pool.totalStudents} Siswa</span>
-            </div>
+          <div className="rounded-xl bg-slate-50 p-3.5">
+            <span className="block text-slate-500 font-medium">Total Murid Aktif</span>
+            <span className="font-display text-lg font-bold text-[#1D3557] tabular-nums">
+              {pool.totalStudents} Siswa
+            </span>
           </div>
-          <div className="rounded-xl border border-gray-100 bg-slate-50/80 p-3.5 flex items-center gap-3">
-            <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-purple-100 text-purple-700 shrink-0">
-              <Scale size={18} />
-            </div>
-            <div>
-              <span className="block text-slate-400 font-medium">Rasio Beban Murid</span>
-              <span className="text-lg font-bold text-[#1D3557]">{ratio} Murid / Guru</span>
-            </div>
+          <div className="rounded-xl bg-slate-50 p-3.5">
+            <span className="block text-slate-500 font-medium">Rasio Beban Murid</span>
+            <span className="font-display text-lg font-bold text-[#1D3557] tabular-nums">
+              {ratio} Murid / Guru
+            </span>
           </div>
         </div>
       </div>
 
-      {/* Accordion Daftar Pelatih di Kolam Ini */}
       <div className="space-y-3">
         <div className="flex items-center justify-between">
           <h3 className="font-display text-base font-bold text-[#1D3557]">

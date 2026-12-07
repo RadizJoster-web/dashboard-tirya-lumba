@@ -1,4 +1,5 @@
 import { ProfilLoading } from '../../components/loading';
+import { PageHeader } from '../../components/ui';
 import { apiGet, assetUrl } from '../../lib/api/client';
 import { useResource } from '../../lib/api/cache';
 import type { ServerProfil } from '../../lib/api/types';
@@ -27,14 +28,10 @@ export default function Profil() {
 
   return (
     <div className="space-y-6">
-      <div>
-        <h2 className="font-display text-2xl font-bold text-[#1D3557] tracking-tight">
-          Profil Pengguna
-        </h2>
-        <p className="mt-1 text-sm text-slate-500 font-normal">
-          Informasi identitas akun dan hak akses operasional yang sedang aktif
-        </p>
-      </div>
+      <PageHeader
+        title="Profil Pengguna"
+        subtitle="Informasi identitas akun dan hak akses operasional yang sedang aktif"
+      />
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-start">
         <div className="md:col-span-1">

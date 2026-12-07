@@ -19,7 +19,7 @@ export interface CrudColumn {
   header: string;
   width?: string;
   primary?: boolean;
-  render?: (value: unknown) => ReactNode;
+  render?: (value: unknown, row?: Record<string, unknown>) => ReactNode;
 }
 
 export interface CrudFiles {
