@@ -1,39 +1,51 @@
-import { useState } from 'react';
-import type { FormEvent } from 'react';
-import Modal from '../../components/ui/Modal';
-import { Button } from '../../components/ui';
+import { useState, type FormEvent } from 'react';
+import { Button, Modal } from '../../components/ui';
+import { formatRp } from '../../lib/format';
 import type { ServerPackage } from '../../lib/api/types';
+import PaketRadioPickers from './PaketRadioPickers';
+import type { AgeCategory, PackagePreset } from './paketHelpers';
 import type { PackagePayload } from './usePaketData';
 
 interface PaketFormModalProps {
   locationId: string;
   locationName: string;
   initial: ServerPackage | null;
+  preset?: PackagePreset | null;
   saving: boolean;
   onClose: () => void;
   onSubmit: (payload: PackagePayload) => Promise<void>;
 }
 
 const INPUT =
-  'mt-1 block w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-xs font-semibold text-[#1D3557] focus:border-[#00B4D8] focus:outline-none focus:ring-2 focus:ring-[#00B4D8]/30';
+  'mt-1 block w-full rounded-xl border border-gray-200 bg-slate-50/50 px-3.5 py-2 text-xs font-semibold text-[#1D3557] focus:bg-white focus:border-[#0077B6] focus:outline-hidden focus:ring-2 focus:ring-[#00B4D8]/25 transition-colors';
 
 export default function PaketFormModal({
-  locationId, locationName, initial, saving, onClose, onSubmit,
+  locationId, locationName, initial, preset, saving, onClose, onSubmit,
 }: PaketFormModalProps) {
-  const [type, setType] = useState(initial?.type ?? 'Reguler');
-  const [ageCategory, setAgeCategory] = useState<'ALL' | 'ANAK' | 'DEWASA'>(initial?.ageCategory ?? 'ALL');
-  const [sessionCount, setSessionCount] = useState(String(initial?.sessionCount ?? 4));
+  const [type, setType] = useState(initial?.type ?? preset?.type ?? 'Reguler');
+  const [ageCategory, setAgeCategory] = useState<AgeCategory>(
+    initial?.ageCategory ?? preset?.ageCategory ?? 'ALL',
+  );
+  const [sessionCount, setSessionCount] = useState(
+    String(initial?.sessionCount ?? preset?.sessionCount ?? 4),
+  );
   const [price, setPrice] = useState(initial ? String(initial.price) : '');
-  const [registrationFee, setRegistrationFee] = useState(String(initial?.registrationFee ?? 100000));
+  const [registrationFee, setRegistrationFee] = useState(
+    String(initial?.registrationFee ?? preset?.registrationFee ?? 100000),
+  );
   const [description, setDescription] = useState(initial?.description ?? '');
+  const [priceError, setPriceError] = useState('');
+
+  const numPrice = Number(price) || 0;
+  const numRegFee = Math.max(0, Number(registrationFee) || 0);
 
   async function handleSubmit(e: FormEvent) {
     e.preventDefault();
-    const numPrice = Number(price);
-    const numRegFee = Math.max(0, Number(registrationFee) || 0);
+    if (!Number.isFinite(numPrice) || numPrice < 1000) {
+      setPriceError('Masukkan biaya kursus minimal Rp 1.000.');
+      return;
+    }
     const numSessions = Math.min(16, Math.max(1, Number(sessionCount) || 4));
-    if (!type.trim() || !Number.isFinite(numPrice) || numPrice <= 0) return;
-
     await onSubmit({
       locationId,
       type: type.trim(),
@@ -50,62 +62,93 @@ export default function PaketFormModal({
       title={initial ? `Edit Paket · ${initial.type}` : 'Tambah Paket Kursus'}
       description={`Lokasi: ${locationName}`}
       onClose={onClose}
-      size="md"
+      size="lg"
+      closeOnBackdrop={false}
+      footer={
+        <>
+          <Button type="button" variant="secondary" size="sm" onClick={onClose} disabled={saving}>
+            Batal
+          </Button>
+          <Button type="submit" form="paket-form" variant="primary" size="sm" disabled={saving}>
+            {saving ? 'Menyimpan…' : initial ? 'Simpan Perubahan' : 'Tambahkan Paket'}
+          </Button>
+        </>
+      }
     >
-      <form onSubmit={(e) => void handleSubmit(e)} className="space-y-4">
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-          <div>
-            <label className="block text-[11px] font-semibold uppercase tracking-wider text-slate-500">Jenis Paket *</label>
-            <select value={type} onChange={(e) => setType(e.target.value)} className={INPUT}>
-              <option value="Reguler">Reguler</option>
-              <option value="Privat">Privat</option>
-              <option value="Atlit">Atlit / Prestasi</option>
-              <option value="Ektrakurikuler">Ektrakurikuler</option>
-            </select>
-          </div>
-          <div>
-            <label className="block text-[11px] font-semibold uppercase tracking-wider text-slate-500">Kategori Usia *</label>
-            <select value={ageCategory} onChange={(e) => setAgeCategory(e.target.value as 'ALL' | 'ANAK' | 'DEWASA')} className={INPUT}>
-              <option value="ALL">Semua Usia</option>
-              <option value="ANAK">Anak (&lt; 15 tahun)</option>
-              <option value="DEWASA">Dewasa (≥ 15 tahun)</option>
-            </select>
-          </div>
-        </div>
+      <form id="paket-form" onSubmit={(e) => void handleSubmit(e)} className="space-y-4">
+        <PaketRadioPickers
+          type={type}
+          onTypeChange={setType}
+          ageCategory={ageCategory}
+          onAgeCategoryChange={setAgeCategory}
+        />
 
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
           <div>
-            <label className="block text-[11px] font-semibold uppercase tracking-wider text-slate-500">Biaya Iuran (Rp) *</label>
-            <input type="number" min={1000} step={1000} required value={price} onChange={(e) => setPrice(e.target.value)} placeholder="500000" className={`${INPUT} tabular-nums`} />
+            <label htmlFor="pkg-price" className="block text-[11px] font-bold uppercase tracking-wider text-slate-500">
+              Biaya Iuran / Kursus (Rp) *
+            </label>
+            <input
+              id="pkg-price" name="price" type="text" inputMode="numeric" required autoFocus={!initial}
+              value={price} aria-invalid={Boolean(priceError)} aria-describedby="pkg-price-hint"
+              onChange={(e) => { setPrice(e.target.value.replace(/[^\d]/g, '')); if (priceError) setPriceError(''); }}
+              onBlur={() => { if (price && numPrice < 1000) setPriceError('Minimal Rp 1.000.'); }}
+              placeholder="500000" className={`${INPUT} tabular-nums`}
+            />
+            <span id="pkg-price-hint" className={`mt-1 block text-[11px] ${priceError ? 'text-rose-600 font-semibold' : 'text-slate-400'}`}>
+              {priceError || (numPrice > 0 ? `Format: ${formatRp(numPrice)}` : 'Tanpa titik/koma, mis. 500000')}
+            </span>
           </div>
+
           <div>
-            <label className="block text-[11px] font-semibold uppercase tracking-wider text-slate-500">Biaya Daftar Baru (Rp) *</label>
-            <input type="number" min={0} step={5000} required value={registrationFee} onChange={(e) => setRegistrationFee(e.target.value)} placeholder="100000" className={`${INPUT} tabular-nums`} />
+            <label htmlFor="pkg-regfee" className="block text-[11px] font-bold uppercase tracking-wider text-slate-500">
+              Biaya Daftar Baru (Rp) *
+            </label>
+            <input
+              id="pkg-regfee" name="registrationFee" type="text" inputMode="numeric" required
+              value={registrationFee} aria-describedby="pkg-regfee-hint"
+              onChange={(e) => setRegistrationFee(e.target.value.replace(/[^\d]/g, ''))}
+              placeholder="100000" className={`${INPUT} tabular-nums`}
+            />
+            <span id="pkg-regfee-hint" className="mt-1 block text-[11px] text-slate-400">
+              {numRegFee > 0 ? `Murid baru: +${formatRp(numRegFee)}` : 'Gratis biaya pendaftaran'}
+            </span>
           </div>
+
           <div>
-            <label className="block text-[11px] font-semibold uppercase tracking-wider text-slate-500">Jumlah Sesi *</label>
-            <input type="number" min={1} max={16} required value={sessionCount} onChange={(e) => setSessionCount(e.target.value)} className={`${INPUT} tabular-nums`} />
+            <label htmlFor="pkg-sessions" className="block text-[11px] font-bold uppercase tracking-wider text-slate-500">
+              Jumlah Sesi (1–16) *
+            </label>
+            <input
+              id="pkg-sessions" name="sessionCount" type="number" min={1} max={16} required
+              value={sessionCount} onChange={(e) => setSessionCount(e.target.value)}
+              className={`${INPUT} tabular-nums`}
+            />
+            <div className="mt-1 flex items-center gap-1">
+              {[4, 8, 12, 16].map((n) => (
+                <button
+                  key={n} type="button" onClick={() => setSessionCount(String(n))}
+                  className={`rounded-md px-1.5 py-0.5 text-[10px] font-bold cursor-pointer ${
+                    Number(sessionCount) === n ? 'bg-[#0077B6] text-white' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+                  }`}
+                >
+                  {n}x
+                </button>
+              ))}
+            </div>
           </div>
         </div>
 
         <div>
-          <label className="block text-[11px] font-semibold uppercase tracking-wider text-slate-500">
-            Benefit / Syarat Paket (Opsional)
+          <label htmlFor="pkg-desc" className="block text-[11px] font-bold uppercase tracking-wider text-slate-500">
+            Benefit / Ketentuan Paket (Opsional)
           </label>
           <textarea
-            rows={3}
-            value={description}
+            id="pkg-desc" name="description" rows={2} value={description}
             onChange={(e) => setDescription(e.target.value)}
-            placeholder="Contoh: Include kartu member, T-shirt, topi renang · 2-20 orang : 1 coach"
+            placeholder="Contoh: Include kartu member, T-shirt, topi renang · Minimal 3 siswa"
             className={INPUT}
           />
-        </div>
-
-        <div className="flex justify-end gap-2 pt-2 border-t border-slate-100">
-          <Button type="button" variant="ghost" size="sm" onClick={onClose} disabled={saving}>Batal</Button>
-          <Button type="submit" variant="primary" size="sm" disabled={saving}>
-            {saving ? 'Menyimpan…' : initial ? 'Simpan Perubahan' : 'Tambahkan Paket'}
-          </Button>
         </div>
       </form>
     </Modal>
