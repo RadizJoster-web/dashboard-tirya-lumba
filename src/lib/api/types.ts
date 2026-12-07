@@ -24,7 +24,9 @@ export interface ServerPackage {
   id: string;
   locationId: string;
   type: string;
+  ageCategory?: 'ALL' | 'ANAK' | 'DEWASA';
   price: number;
+  registrationFee?: number;
   sessionCount?: number;
 }
 

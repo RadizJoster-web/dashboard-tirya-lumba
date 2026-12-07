@@ -19,8 +19,9 @@ export interface ServerRegistrationDetail extends ServerRegistration {
   instructorId?: string | null;
   firstMeetDate?: string | null;
   firstMeetSession?: string | null;
+  flexibleSchedules?: Array<{ date: string; sessionName: string }> | null;
   paymentMethod?: string | null;
-  package?: { id: string; type: string; price: number } | null;
+  package?: { id: string; type: string; ageCategory?: string; price: number; registrationFee?: number; sessionCount?: number } | null;
   location?: { id: string; name: string } | null;
   instructor?: { id: string; fullName: string; phone?: string } | null;
   user?: {

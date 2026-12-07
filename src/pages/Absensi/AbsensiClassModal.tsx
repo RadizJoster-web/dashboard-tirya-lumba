@@ -32,10 +32,15 @@ function MemberRow({
         <p className="truncate text-sm font-semibold text-[#1D3557]">
           {member.nama}
         </p>
-        <div className="mt-0.5">
+        <div className="mt-0.5 flex flex-wrap items-center gap-1.5">
           <RoleTag role={member.peran === 'Pelatih' ? 'instructor' : 'student'}>
             {member.peran}
           </RoleTag>
+          {member.isAtlit && (
+            <span className="rounded-full bg-amber-100 px-2 py-0.5 text-[10px] font-bold text-amber-800">
+              Atlit · Tidak Hadir = Hangus
+            </span>
+          )}
         </div>
       </div>
 
