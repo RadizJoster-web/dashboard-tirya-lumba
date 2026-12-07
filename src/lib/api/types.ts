@@ -14,6 +14,7 @@ export interface ServerLocation {
   category?: string;
   mapUrl?: string;
   imageUrl?: string | null;
+  ticketInfo?: string | null;
   isCoachRegistrationOpen?: boolean;
   areaId?: string;
   areaName?: string;
@@ -28,6 +29,7 @@ export interface ServerPackage {
   price: number;
   registrationFee?: number;
   sessionCount?: number;
+  description?: string | null;
 }
 
 export interface DashboardSummaryData {

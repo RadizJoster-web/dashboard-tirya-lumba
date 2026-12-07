@@ -1,57 +1,48 @@
-import { PaketLoading } from '../../components/loading';
-import { Button } from '../../components/ui';
+import { RouteLoading } from '../../components/loading';
 import PaketHeader from './PaketHeader';
-import PaketPriceForm from './PaketPriceForm';
-import PaketTable from './PaketTable';
+import PaketPoolGrid from './PaketPoolGrid';
+import PaketPoolDetail from './PaketPoolDetail';
 import { usePaketData } from './usePaketData';
 
 export default function Paket() {
   const {
     locations,
-    locationsLoading,
-    activeLocationId,
-    changeLocation,
-    packages,
-    packagesLoading,
-    packagesError,
-    reloadPackages,
-    savedPrices,
-    savePrices,
+    allPackages,
+    loading,
+    selectedLocation,
+    selectedPackages,
     saving,
+    selectLocation,
+    clearSelection,
+    savePackage,
+    deletePackage,
+    saveTicketInfo,
   } = usePaketData();
 
-  if (locationsLoading || (Boolean(activeLocationId) && packagesLoading)) {
-    return <PaketLoading />;
+  if (loading) {
+    return <RouteLoading />;
   }
 
   return (
-    <div>
+    <div className="space-y-6 pb-10">
       <PaketHeader />
-      {packagesError ? (
-        <section className="rounded-lg border border-red-200 bg-white p-4 text-sm">
-          <p className="m-0 text-[#B3341F]">
-            Gagal memuat paket untuk lokasi ini: {packagesError}
-          </p>
-          <Button
-            variant="ghost"
-            className="mt-3"
-            onClick={() => void reloadPackages()}
-          >
-            Coba lagi
-          </Button>
-        </section>
-      ) : null}
-      <PaketPriceForm
-        locations={locations}
-        activeLocationId={activeLocationId}
-        savedPrices={savedPrices}
-        saving={saving}
-        canSave={!packagesLoading && !packagesError}
-        onLocationChange={changeLocation}
-        onSubmit={savePrices}
-      />
-      {packagesError ? null : (
-        <PaketTable currentPackages={packages} />
+
+      {selectedLocation ? (
+        <PaketPoolDetail
+          location={selectedLocation}
+          packages={selectedPackages}
+          saving={saving}
+          onBack={clearSelection}
+          onSavePackage={savePackage}
+          onDeletePackage={deletePackage}
+          onSaveTicketInfo={saveTicketInfo}
+        />
+      ) : (
+        <PaketPoolGrid
+          locations={locations}
+          allPackages={allPackages}
+          onSelectPool={selectLocation}
+        />
       )}
     </div>
   );
