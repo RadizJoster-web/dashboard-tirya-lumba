@@ -29,18 +29,18 @@ export default function WeeklyMatrixTable({
       </div>
 
       <div className="overflow-x-auto rounded-xl border border-gray-200 bg-white shadow-2xs w-full max-w-full">
-        <table className="w-full min-w-[660px] table-fixed border-collapse">
+        <table className="w-full min-w-[540px] table-fixed border-collapse">
           <colgroup>
-            <col style={{ width: '180px' }} />
+            <col style={{ width: '28%' }} />
             {HARI.map((day) => (
-              <col key={day} style={{ width: '68px' }} />
+              <col key={day} style={{ width: '10.28%' }} />
             ))}
           </colgroup>
           <thead>
             <tr className="border-b border-gray-100 bg-slate-50/70">
               <th
                 scope="col"
-                className="py-3 px-3.5 text-left text-xs font-semibold uppercase tracking-wider text-slate-400 w-[180px]"
+                className="py-3 px-3 text-left text-xs font-semibold uppercase tracking-wider text-slate-400"
               >
                 Template Sesi
               </th>

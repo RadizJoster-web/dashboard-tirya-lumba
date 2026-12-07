@@ -1,5 +1,5 @@
 import type { FormEvent } from 'react';
-import { Trash2 } from 'lucide-react';
+import { Plus, Trash2 } from 'lucide-react';
 import { Button } from '../ui';
 import type { SessionTemplate } from './session-templates';
 
@@ -25,82 +25,96 @@ export default function TemplateSection({
   onRemove,
 }: TemplateSectionProps) {
   return (
-    <section className="min-w-0 max-w-full rounded-xl border border-gray-200 bg-white shadow-2xs overflow-hidden">
-      <div className="p-4 sm:p-5">
-        <h3 className="font-display m-0 text-base font-bold text-[#1D3557]">
-          Generator Template Sesi
+    <section className="min-w-0 max-w-full rounded-2xl border border-gray-200 bg-white p-4 sm:p-5 shadow-2xs space-y-4">
+      <div className="flex items-center justify-between gap-2">
+        <h3 className="font-display text-sm font-bold text-[#1D3557]">
+          Template Sesi
         </h3>
-        <p className="mt-0.5 mb-0 text-xs text-slate-500 font-normal">
-          Tentukan nama sesi dan jam mulai. Jam selesai dihitung otomatis (+1 jam).
-        </p>
-        <form
-          onSubmit={onSubmit}
-          className="mt-4 grid items-end gap-3 grid-cols-1 sm:grid-cols-2 lg:grid-cols-[minmax(0,1fr)_140px_140px_auto]"
-        >
-          <label className="block text-xs font-semibold uppercase tracking-wider text-slate-600">
-            Nama Sesi
-            <input
-              value={templateName}
-              onChange={(e) => onNameChange(e.target.value)}
-              placeholder="Contoh: Sesi Pagi 1"
-              required
-              className="mt-1.5 block w-full rounded-lg border border-gray-300 bg-white px-3.5 py-2 text-xs font-medium text-[#1D3557] focus:border-[#00B4D8] focus:outline-none focus:ring-2 focus:ring-[#00B4D8]/30 transition-all"
-            />
+        <span className="rounded-full bg-slate-100 px-2.5 py-0.5 text-[11px] font-semibold text-slate-600 tabular-nums">
+          {templates.length} Sesi
+        </span>
+      </div>
+
+      <form onSubmit={onSubmit} className="space-y-2.5">
+        <div>
+          <label htmlFor="template-session-name" className="sr-only">
+            Nama sesi
           </label>
-          <label className="block text-xs font-semibold uppercase tracking-wider text-slate-600">
-            Jam Mulai
+          <input
+            id="template-session-name"
+            value={templateName}
+            onChange={(e) => onNameChange(e.target.value)}
+            placeholder="Nama sesi (mis. Sesi Pagi 1)"
+            required
+            className="block w-full rounded-xl border border-gray-200 bg-slate-50/60 px-3.5 py-2 text-xs font-medium text-[#1D3557] focus:bg-white focus:border-[#0077B6] focus:outline-none focus:ring-2 focus:ring-[#00B4D8]/25 transition-all"
+          />
+        </div>
+
+        <div className="flex items-center gap-2">
+          <div className="flex-1 min-w-0">
+            <label htmlFor="template-start-time" className="sr-only">
+              Jam mulai
+            </label>
             <input
+              id="template-start-time"
               type="time"
               value={startTime}
               onChange={(e) => onStartTimeChange(e.target.value)}
               required
-              className="mt-1.5 block w-full rounded-lg border border-gray-300 bg-white px-3.5 py-2 text-xs font-medium text-[#1D3557] focus:border-[#00B4D8] focus:outline-none focus:ring-2 focus:ring-[#00B4D8]/30 transition-all"
+              title="Jam mulai (+1 jam otomatis)"
+              className="block w-full rounded-xl border border-gray-200 bg-slate-50/60 px-3 py-2 text-xs font-semibold text-[#1D3557] focus:bg-white focus:border-[#0077B6] focus:outline-none focus:ring-2 focus:ring-[#00B4D8]/25 transition-all tabular-nums"
             />
-          </label>
-          <div>
-            <span className="block text-xs font-semibold uppercase tracking-wider text-slate-600">
-              Jam Selesai
-            </span>
-            <span className="mt-1.5 flex min-h-[38px] items-center rounded-lg bg-slate-50 border border-gray-200 px-3.5 py-2 text-xs font-semibold text-[#1D3557] tabular-nums">
-              {nextEnd || '-'}
-            </span>
           </div>
-          <Button type="submit" size="sm" className="h-[38px] w-full sm:w-auto">
-            Tambah Sesi
+
+          <span
+            title="Jam selesai otomatis (+1 jam)"
+            className="shrink-0 rounded-xl border border-gray-200 bg-slate-50 px-3 py-2 text-xs font-semibold text-slate-500 tabular-nums"
+          >
+            – {nextEnd || '-'}
+          </span>
+
+          <Button
+            type="submit"
+            size="icon"
+            aria-label="Tambah Template Sesi"
+            title="Tambah Template Sesi"
+          >
+            <Plus size={16} />
           </Button>
-        </form>
-      </div>
+        </div>
+      </form>
 
       {templates.length === 0 ? (
-        <p className="m-0 border-t border-gray-100 px-4 sm:px-5 py-4 text-xs text-slate-400">
-          Belum ada template sesi. Buat template sesi pertama Anda di atas.
-        </p>
+        <div className="rounded-xl border border-dashed border-gray-200 bg-slate-50/50 p-4 text-center text-xs text-slate-400">
+          Belum ada template sesi.
+        </div>
       ) : (
-        <div className="border-t border-gray-100 px-4 sm:px-5 py-3.5 bg-slate-50/50">
-          <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-400 block mb-2">
-            Template Sesi Terdaftar ({templates.length})
-          </span>
-          <div className="flex flex-wrap gap-2">
-            {templates.map((template) => (
-              <div
-                key={template.id}
-                className="inline-flex items-center gap-2 rounded-lg border border-gray-200 bg-white px-3 py-1.5 text-xs shadow-2xs"
-              >
-                <span className="font-bold text-[#1D3557]">{template.name}</span>
-                <span className="text-slate-400 tabular-nums">
+        <div className="grid gap-2">
+          {templates.map((template) => (
+            <div
+              key={template.id}
+              className="group flex items-center justify-between gap-2 rounded-xl border border-gray-200 bg-slate-50/60 px-3 py-2 text-xs transition-colors hover:bg-white hover:border-[#00B4D8]"
+            >
+              <div className="flex items-center gap-2 min-w-0">
+                <span className="font-semibold text-[#1D3557] truncate">
+                  {template.name}
+                </span>
+                <span className="shrink-0 text-[11px] font-medium text-slate-500 tabular-nums">
                   {template.startTime}–{template.endTime}
                 </span>
-                <button
-                  type="button"
-                  onClick={() => onRemove(template.id)}
-                  title="Hapus template sesi"
-                  className="text-slate-400 hover:text-[#FF6F59] transition-colors cursor-pointer"
-                >
-                  <Trash2 size={13} />
-                </button>
               </div>
-            ))}
-          </div>
+
+              <button
+                type="button"
+                onClick={() => onRemove(template.id)}
+                aria-label={`Hapus ${template.name}`}
+                title="Hapus template sesi"
+                className="p-1 text-slate-400 hover:text-[#FF6F59] transition-colors cursor-pointer shrink-0 opacity-90 sm:opacity-60 sm:group-hover:opacity-100"
+              >
+                <Trash2 size={13} />
+              </button>
+            </div>
+          ))}
         </div>
       )}
     </section>

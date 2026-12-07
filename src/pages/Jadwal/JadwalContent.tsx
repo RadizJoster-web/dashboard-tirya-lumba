@@ -48,32 +48,36 @@ export default function JadwalContent({
   onSubmitSchedule,
 }: JadwalContentProps) {
   return (
-    <div className="flex flex-col gap-6 w-full min-w-0 max-w-full">
-      <TemplateSection
-        templates={templates}
-        templateName={templateName}
-        startTime={startTime}
-        nextEnd={nextEnd}
-        onNameChange={onNameChange}
-        onStartTimeChange={onStartTimeChange}
-        onSubmit={onAddTemplate}
-        onRemove={onRemoveTemplate}
-      />
+    <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start w-full min-w-0 max-w-full">
+      <div className="lg:col-span-8 min-w-0">
+        <WeeklyMatrix
+          locations={locations}
+          activeLocationId={activeLocationId}
+          locationName={locationName}
+          templates={templates}
+          existing={existing}
+          selected={selected}
+          saving={saving}
+          onLocationChange={onLocationChange}
+          onToggle={onToggleSlot}
+          onToggleRow={onToggleRow}
+          onOpenSaved={onOpenSaved}
+          onSubmit={onSubmitSchedule}
+        />
+      </div>
 
-      <WeeklyMatrix
-        locations={locations}
-        activeLocationId={activeLocationId}
-        locationName={locationName}
-        templates={templates}
-        existing={existing}
-        selected={selected}
-        saving={saving}
-        onLocationChange={onLocationChange}
-        onToggle={onToggleSlot}
-        onToggleRow={onToggleRow}
-        onOpenSaved={onOpenSaved}
-        onSubmit={onSubmitSchedule}
-      />
+      <div className="lg:col-span-4 min-w-0">
+        <TemplateSection
+          templates={templates}
+          templateName={templateName}
+          startTime={startTime}
+          nextEnd={nextEnd}
+          onNameChange={onNameChange}
+          onStartTimeChange={onStartTimeChange}
+          onSubmit={onAddTemplate}
+          onRemove={onRemoveTemplate}
+        />
+      </div>
     </div>
   );
 }
