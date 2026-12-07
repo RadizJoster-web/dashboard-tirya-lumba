@@ -2,7 +2,6 @@ import { useMemo, useState } from 'react';
 import DataTable, { type DataTableColumn } from '../../components/ui/DataTable';
 import StatusBadge from '../../components/ui/StatusBadge';
 import { Button, RoleTag } from '../../components/ui';
-import { assetUrl } from '../../lib/api/client';
 import type { ServerAbsen } from '../../lib/api/types';
 
 interface AbsensiAdminViewProps {
@@ -35,33 +34,51 @@ export default function AbsensiAdminView({
 
   const columns: DataTableColumn<ServerAbsen>[] = [
     {
-      key: 'tgl', header: 'Tanggal', width: '18%', primary: true,
-      render: (a) => <span className="font-semibold text-[#1D3557] tabular-nums">{a.tgl}</span>,
-    },
-    {
-      key: 'nama', header: 'Nama Peserta', width: '26%',
-      render: (a) => <span className="font-medium text-[#1D3557] truncate block">{a.nama}</span>,
-    },
-    {
-      key: 'peran', header: 'Peran', width: '14%',
-      render: (a) => <RoleTag role={a.peran === 'Pelatih' ? 'instructor' : 'student'}>{a.peran}</RoleTag>,
-    },
-    {
-      key: 'lokasi', header: 'Lokasi Kolam', width: '24%',
-      render: (a) => <span className="text-xs text-slate-600 truncate block">{a.lokasi || '-'}</span>,
-    },
-    {
-      key: 'st', header: 'Status & Bukti', width: '18%',
+      key: 'tgl',
+      header: 'Tanggal',
+      width: '20%',
+      primary: true,
       render: (a) => (
-        <div className="flex flex-col items-start gap-1">
-          <StatusBadge status={a.st} />
-          {a.proofImageUrl && (
-            <a href={assetUrl(a.proofImageUrl)} target="_blank" rel="noopener noreferrer" className="text-[11px] font-semibold text-[#0077B6] hover:underline">
-              Lihat Bukti Foto
-            </a>
-          )}
-        </div>
+        <span className="font-semibold text-[#1D3557] tabular-nums">
+          {a.tgl}
+        </span>
       ),
+    },
+    {
+      key: 'nama',
+      header: 'Nama Peserta',
+      width: '28%',
+      render: (a) => (
+        <span className="font-medium text-[#1D3557] truncate block">
+          {a.nama}
+        </span>
+      ),
+    },
+    {
+      key: 'peran',
+      header: 'Peran',
+      width: '16%',
+      render: (a) => (
+        <RoleTag role={a.peran === 'Pelatih' ? 'instructor' : 'student'}>
+          {a.peran}
+        </RoleTag>
+      ),
+    },
+    {
+      key: 'lokasi',
+      header: 'Lokasi Kolam',
+      width: '20%',
+      render: (a) => (
+        <span className="text-xs text-slate-600 truncate block">
+          {a.lokasi || '-'}
+        </span>
+      ),
+    },
+    {
+      key: 'st',
+      header: 'Status Kehadiran',
+      width: '16%',
+      render: (a) => <StatusBadge status={a.st} />,
     },
   ];
 

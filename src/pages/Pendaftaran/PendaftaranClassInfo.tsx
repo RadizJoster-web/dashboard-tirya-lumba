@@ -59,11 +59,9 @@ export const PendaftaranStudentClassInfo: React.FC<{
             Lokasi Kolam Renang
           </span>
           <p className="mt-1 font-bold text-[#0077B6]">
-            {detail.isCustomLocation && detail.customLocationName
-              ? `Lokasi Privat: ${detail.customLocationName}`
-              : detail.location?.name
-                ? `Kolam Renang ${detail.location.name}`
-                : detail.lokasi || '-'}
+            {detail.location?.name
+              ? `Kolam Renang ${detail.location.name}`
+              : detail.lokasi || '-'}
           </p>
         </div>
         <div className="rounded-lg bg-slate-50/80 p-3.5 border border-gray-100">
