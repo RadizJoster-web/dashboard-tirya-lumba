@@ -1,4 +1,5 @@
 import React from 'react';
+import { createPortal } from 'react-dom';
 import { Loader2, X } from 'lucide-react';
 import { CoachDropdownList } from './CoachDropdownList';
 import type { PoolCapacityItem } from '../../lib/api/types';
@@ -91,21 +92,24 @@ export const PoolDetailSidebar: React.FC<PoolDetailSidebarProps> = ({
         )}
       </aside>
 
-      {pool && (
-        <div
-          role="dialog"
-          aria-label={`Detail ${pool.name}`}
-          className="fixed inset-x-0 bottom-0 z-50 lg:hidden h-[55vh] max-h-[82vh] overflow-y-auto rounded-t-2xl border-t border-gray-200 bg-white p-4 sm:p-5 shadow-[0_-12px_36px_rgba(15,23,42,0.14)] animate-[enter-up_0.25s_cubic-bezier(0.22,1,0.36,1)]"
-        >
-          <div className="mx-auto mb-3 h-1 w-10 rounded-full bg-slate-200" />
-          <PoolDetailContent
-            pool={pool}
-            onClose={onClose}
-            onToggleCoachStatus={onToggleCoachStatus}
-            isToggling={isToggling}
-          />
-        </div>
-      )}
+      {pool &&
+        typeof document !== 'undefined' &&
+        createPortal(
+          <div
+            role="dialog"
+            aria-label={`Detail ${pool.name}`}
+            className="fixed inset-x-0 bottom-0 z-50 lg:hidden h-[55vh] max-h-[82vh] overflow-y-auto rounded-t-2xl border-t border-gray-200 bg-white p-4 sm:p-5 shadow-[0_-12px_36px_rgba(15,23,42,0.14)] animate-[enter-up_0.25s_cubic-bezier(0.22,1,0.36,1)]"
+          >
+            <div className="mx-auto mb-3 h-1 w-10 rounded-full bg-slate-200" />
+            <PoolDetailContent
+              pool={pool}
+              onClose={onClose}
+              onToggleCoachStatus={onToggleCoachStatus}
+              isToggling={isToggling}
+            />
+          </div>,
+          document.body,
+        )}
     </>
   );
 };
