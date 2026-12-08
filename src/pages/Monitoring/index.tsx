@@ -49,7 +49,7 @@ export default function Monitoring() {
           onSearchChange={setSearchQuery}
           statusFilter={statusFilter}
           onStatusFilterChange={setStatusFilter}
-          onSelectPool={setSelectedPoolId}
+          onSelectPool={(id) => setSelectedPoolId((prev) => (prev === id ? null : id))}
         />
 
         <PoolDetailSidebar

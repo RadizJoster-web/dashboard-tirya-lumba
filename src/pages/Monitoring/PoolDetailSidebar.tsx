@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import { Loader2, X } from 'lucide-react';
 import { CoachDropdownList } from './CoachDropdownList';
@@ -20,9 +20,7 @@ const PoolDetailContent: React.FC<{
   <div className="space-y-4">
     <div className="flex items-start justify-between gap-3 border-b border-gray-100 pb-3.5">
       <div className="min-w-0">
-        <h3 className="font-display text-base font-bold text-[#1D3557] truncate">
-          {pool.name}
-        </h3>
+        <h3 className="font-display text-base font-bold text-[#1D3557] truncate">{pool.name}</h3>
         <p className="text-xs text-slate-500 mt-0.5">
           {pool.totalInstructors} Pelatih · {pool.totalStudents} Murid
         </p>
@@ -72,9 +70,32 @@ export const PoolDetailSidebar: React.FC<PoolDetailSidebarProps> = ({
   onToggleCoachStatus,
   isToggling,
 }) => {
+  const desktopRef = useRef<HTMLElement>(null);
+  const mobileRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!pool) return;
+    const onPointerDown = (e: PointerEvent) => {
+      const target = e.target as HTMLElement | null;
+      if (!target) return;
+      if (desktopRef.current?.contains(target) || mobileRef.current?.contains(target)) return;
+      if (target.closest('[data-pool-card="true"]')) return;
+      onClose();
+    };
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+    };
+    document.addEventListener('pointerdown', onPointerDown);
+    document.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.removeEventListener('pointerdown', onPointerDown);
+      document.removeEventListener('keydown', onKeyDown);
+    };
+  }, [pool, onClose]);
+
   return (
     <>
-      <aside className="hidden lg:block rounded-2xl border border-gray-200 bg-white p-5 shadow-2xs lg:sticky lg:top-6">
+      <aside ref={desktopRef} className="hidden lg:block rounded-2xl border border-gray-200 bg-white p-5 shadow-2xs lg:sticky lg:top-6">
         {!pool ? (
           <div className="py-6 text-center">
             <p className="font-display text-sm font-bold text-[#1D3557]">Detail Kolam</p>
@@ -83,12 +104,7 @@ export const PoolDetailSidebar: React.FC<PoolDetailSidebarProps> = ({
             </p>
           </div>
         ) : (
-          <PoolDetailContent
-            pool={pool}
-            onClose={onClose}
-            onToggleCoachStatus={onToggleCoachStatus}
-            isToggling={isToggling}
-          />
+          <PoolDetailContent pool={pool} onClose={onClose} onToggleCoachStatus={onToggleCoachStatus} isToggling={isToggling} />
         )}
       </aside>
 
@@ -96,17 +112,13 @@ export const PoolDetailSidebar: React.FC<PoolDetailSidebarProps> = ({
         typeof document !== 'undefined' &&
         createPortal(
           <div
+            ref={mobileRef}
             role="dialog"
             aria-label={`Detail ${pool.name}`}
             className="fixed inset-x-0 bottom-0 z-50 lg:hidden h-[55vh] max-h-[82vh] overflow-y-auto rounded-t-2xl border-t border-gray-200 bg-white p-4 sm:p-5 shadow-[0_-12px_36px_rgba(15,23,42,0.14)] animate-[enter-up_0.25s_cubic-bezier(0.22,1,0.36,1)]"
           >
             <div className="mx-auto mb-3 h-1 w-10 rounded-full bg-slate-200" />
-            <PoolDetailContent
-              pool={pool}
-              onClose={onClose}
-              onToggleCoachStatus={onToggleCoachStatus}
-              isToggling={isToggling}
-            />
+            <PoolDetailContent pool={pool} onClose={onClose} onToggleCoachStatus={onToggleCoachStatus} isToggling={isToggling} />
           </div>,
           document.body,
         )}

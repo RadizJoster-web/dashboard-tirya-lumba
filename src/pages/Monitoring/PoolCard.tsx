@@ -14,6 +14,7 @@ export const PoolCard: React.FC<PoolCardProps> = ({ pool, selected = false, onSe
   return (
     <button
       type="button"
+      data-pool-card="true"
       onClick={() => onSelect(pool.id)}
       className={`group text-left flex flex-col overflow-hidden rounded-xl border bg-white transition-all duration-200 cursor-pointer ${
         selected
