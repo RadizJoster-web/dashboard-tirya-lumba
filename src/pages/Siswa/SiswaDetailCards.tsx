@@ -63,21 +63,35 @@ export const SiswaSessionAndRegistrationsCard: React.FC<{
   detail: ServerSiswaDetail;
   registrations: RegistrationRecord[];
 }> = ({ profile, detail, registrations }) => {
+  const isAtlitStudent = registrations.some((r) =>
+    /(atlit|prestasi)/i.test(r.packageName || ''),
+  );
   return (
     <div className="space-y-6">
       <div className="rounded-xl border border-gray-200 bg-white p-6 shadow-2xs">
         <h3 className="font-display text-base font-bold text-[#1D3557] mb-4 pb-2.5 border-b border-gray-100">
-          Status Keanggotaan &amp; Kuota Sesi
+          {isAtlitStudent ? 'Status Keanggotaan Bulanan' : 'Status Keanggotaan & Kuota Sesi'}
         </h3>
         <div className="grid grid-cols-2 gap-4">
           <div className="rounded-xl bg-[#E0FBFC]/50 border border-[#00B4D8]/20 p-4">
             <span className="text-[11px] font-semibold text-slate-500 block uppercase tracking-wider">
-              Sisa Sesi Aktif
+              {isAtlitStudent ? 'Sistem Paket' : 'Sisa Sesi Aktif'}
             </span>
-            <span className="font-display text-3xl font-extrabold text-[#0077B6] mt-1 block tabular-nums">
-              {profile?.activeSessions ?? 0}
-            </span>
-            <span className="text-xs text-slate-400 mt-1 block">Pertemuan tersisa</span>
+            {isAtlitStudent ? (
+              <>
+                <span className="font-display text-xl font-extrabold text-[#0077B6] mt-1.5 block">
+                  Bulanan
+                </span>
+                <span className="text-xs text-slate-400 mt-1 block">2×/minggu tanpa kuota sesi</span>
+              </>
+            ) : (
+              <>
+                <span className="font-display text-3xl font-extrabold text-[#0077B6] mt-1 block tabular-nums">
+                  {profile?.activeSessions ?? 0}
+                </span>
+                <span className="text-xs text-slate-400 mt-1 block">Pertemuan tersisa</span>
+              </>
+            )}
           </div>
           <div className="rounded-xl bg-slate-50 border border-gray-100 p-4">
             <span className="text-[11px] font-semibold text-slate-500 block uppercase tracking-wider">
