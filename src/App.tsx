@@ -29,6 +29,7 @@ const PendaftaranDetail = lazy(() => import('./pages/Pendaftaran/Detail'));
 const Jadwal = lazy(() => import('./pages/Jadwal'));
 const Lokasi = lazy(() => import('./pages/Lokasi'));
 const Paket = lazy(() => import('./pages/Paket'));
+const Pembayaran = lazy(() => import('./pages/Pembayaran'));
 const Pelatih = lazy(() => import('./pages/Pelatih'));
 const PelatihDetail = lazy(() => import('./pages/Pelatih/Detail'));
 const PelatihJadwal = lazy(() => import('./pages/Pelatih/Jadwal'));
@@ -105,6 +106,14 @@ export default function App() {
                 element={
                   <ProtectedRoute allowedRoles={['admin']}>
                     <Paket />
+                  </ProtectedRoute>
+                }
+              />
+              <Route
+                path="pembayaran"
+                element={
+                  <ProtectedRoute allowedRoles={['admin']}>
+                    <Pembayaran />
                   </ProtectedRoute>
                 }
               />

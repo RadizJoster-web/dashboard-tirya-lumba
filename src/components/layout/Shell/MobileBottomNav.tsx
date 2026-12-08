@@ -3,6 +3,7 @@ import { Link, useMatch } from 'react-router-dom';
 import {
   CalendarDays,
   ClipboardCheck,
+  CreditCard,
   GraduationCap,
   LayoutDashboard,
   MapPin,
@@ -41,6 +42,7 @@ export default function MobileBottomNav({ user, pending }: MobileBottomNavProps)
           { path: '/jadwal', label: 'Jadwal & Sesi', icon: CalendarDays },
           { path: '/lokasi', label: 'Master Lokasi', icon: MapPin },
           { path: '/paket', label: 'Harga & Paket', icon: Wallet },
+          { path: '/pembayaran', label: 'Pembayaran', icon: CreditCard },
           { path: '/pengelola', label: 'Akun Pengelola', icon: ShieldCheck },
         ]
       : []),

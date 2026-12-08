@@ -125,6 +125,7 @@ export const NAV: { path: string; label: string }[] = [
   { path: '/jadwal', label: 'Jadwal & Sesi' },
   { path: '/lokasi', label: 'Lokasi' },
   { path: '/paket', label: 'Harga & Paket' },
+  { path: '/pembayaran', label: 'Pembayaran' },
   { path: '/absen', label: 'Absensi' },
   { path: '/siswa', label: 'Siswa' },
   { path: '/pelatih', label: 'Pelatih' },
