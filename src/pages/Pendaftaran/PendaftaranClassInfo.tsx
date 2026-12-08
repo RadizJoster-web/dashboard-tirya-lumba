@@ -91,7 +91,7 @@ export const PendaftaranStudentClassInfo: React.FC<{
       {Array.isArray(detail.flexibleSchedules) && detail.flexibleSchedules.length > 0 && (
         <div className="rounded-lg bg-sky-50/70 p-3.5 border border-sky-200/70 space-y-2">
           <span className="text-xs font-semibold text-[#0077B6] uppercase tracking-wider block">
-            Jadwal Fleksibel Kelas Atlit ({detail.flexibleSchedules.length} Pertemuan)
+            Jadwal Kelas Atlit ({detail.flexibleSchedules.length} Pertemuan)
           </span>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
             {detail.flexibleSchedules.map((slot, idx) => (
