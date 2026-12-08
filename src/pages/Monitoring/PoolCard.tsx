@@ -1,80 +1,68 @@
 import React from 'react';
-import { ChevronRight } from 'lucide-react';
 import { assetUrl } from '../../lib/api/client';
 import type { PoolCapacityItem } from '../../lib/api/types';
 
 interface PoolCardProps {
   pool: PoolCapacityItem;
+  selected?: boolean;
   onSelect: (poolId: string) => void;
 }
 
-export const PoolCard: React.FC<PoolCardProps> = ({ pool, onSelect }) => {
+export const PoolCard: React.FC<PoolCardProps> = ({ pool, selected = false, onSelect }) => {
   const imageSrc = pool.imageUrl ? assetUrl(pool.imageUrl) : null;
-  const ratio =
-    pool.totalInstructors > 0
-      ? (pool.totalStudents / pool.totalInstructors).toFixed(1)
-      : '0';
-  const metaLine = pool.category
-    ? `${pool.areaName ?? 'Wilayah Umum'} · ${pool.category}`
-    : pool.areaName ?? 'Wilayah Umum';
 
   return (
     <button
       type="button"
       onClick={() => onSelect(pool.id)}
-      className="group text-left relative flex flex-col justify-between overflow-hidden rounded-2xl border border-gray-200 bg-white transition-colors duration-200 hover:border-[#00B4D8] cursor-pointer"
+      className={`group text-left flex flex-col overflow-hidden rounded-xl border bg-white transition-all duration-200 cursor-pointer ${
+        selected
+          ? 'border-[#00B4D8] ring-2 ring-[#00B4D8]/20 shadow-xs'
+          : 'border-gray-200 hover:border-[#00B4D8]/70'
+      }`}
     >
-      {imageSrc && (
-        <div className="relative h-36 w-full overflow-hidden bg-slate-100">
+      <div className="relative h-24 w-full overflow-hidden bg-slate-50 border-b border-gray-100">
+        {imageSrc ? (
           <img
             src={imageSrc}
             alt={pool.name}
+            onError={(e) => {
+              e.currentTarget.src = '/favicon.webp';
+              e.currentTarget.className = 'h-full w-full object-contain p-4';
+            }}
             className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
           />
-        </div>
-      )}
+        ) : (
+          <img
+            src="/favicon.webp"
+            alt={pool.name}
+            className="h-full w-full object-contain p-4 opacity-90"
+          />
+        )}
+      </div>
 
-      <div className="p-5 flex flex-col flex-1 justify-between gap-4 w-full min-w-0">
-        <div className="space-y-1 min-w-0">
-          <div className="flex items-start justify-between gap-2">
-            <h3 className="font-display text-[15px] font-bold text-[#1D3557] group-hover:text-[#0077B6] transition-colors truncate">
-              {pool.name}
-            </h3>
-            <span
-              className={`shrink-0 rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${
-                pool.isCoachRegistrationOpen
-                  ? 'bg-emerald-50 text-emerald-700'
-                  : 'bg-rose-50 text-rose-700'
-              }`}
-            >
-              {pool.isCoachRegistrationOpen ? 'Buka' : 'Tutup'}
-            </span>
-          </div>
-          <p className="text-xs text-slate-500 truncate">{metaLine}</p>
-        </div>
-
-        <div className="grid grid-cols-2 gap-3 rounded-xl bg-slate-50 p-3 text-xs">
-          <div>
-            <span className="block text-[11px] text-slate-500">Pelatih</span>
-            <span className="font-display text-base font-bold text-[#1D3557] tabular-nums">
-              {pool.totalInstructors}
-            </span>
-          </div>
-          <div>
-            <span className="block text-[11px] text-slate-500">Murid</span>
-            <span className="font-display text-base font-bold text-[#1D3557] tabular-nums">
-              {pool.totalStudents}
-            </span>
-          </div>
-        </div>
-
-        <div className="flex items-center justify-between border-t border-gray-100 pt-2.5 text-xs">
-          <span className="text-slate-500">
-            Rasio: <strong className="text-[#1D3557]">{ratio}</strong> murid/pelatih
+      <div className="p-3.5 space-y-2.5 w-full min-w-0">
+        <div className="flex items-start justify-between gap-2">
+          <h3 className="font-display text-sm font-bold text-[#1D3557] group-hover:text-[#0077B6] transition-colors line-clamp-1">
+            {pool.name}
+          </h3>
+          <span
+            className={`shrink-0 rounded-full px-2 py-0.5 text-[10px] font-semibold ${
+              pool.isCoachRegistrationOpen
+                ? 'bg-emerald-50 text-emerald-700'
+                : 'bg-rose-50 text-rose-700'
+            }`}
+          >
+            {pool.isCoachRegistrationOpen ? 'Buka' : 'Tutup'}
           </span>
-          <span className="inline-flex items-center gap-0.5 font-semibold text-[#0077B6] group-hover:translate-x-0.5 transition-transform">
-            Lihat Alokasi
-            <ChevronRight size={14} />
+        </div>
+
+        <div className="flex items-center justify-between text-xs text-slate-500 pt-1 border-t border-gray-100">
+          <span>
+            Pelatih: <strong className="text-[#1D3557] tabular-nums">{pool.totalInstructors}</strong>
+          </span>
+          <span>
+            Murid: <strong className="text-[#1D3557] tabular-nums">{pool.totalStudents}</strong>
           </span>
         </div>
       </div>

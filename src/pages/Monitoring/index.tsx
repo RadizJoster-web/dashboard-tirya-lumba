@@ -1,14 +1,12 @@
 import {
   SkeletonPage,
   SkeletonHeader,
-  SkeletonStats,
   SkeletonTable,
 } from '../../components/loading';
 import { PageHeader } from '../../components/ui';
 import { useMonitoringData } from './useMonitoringData';
-import { MonitoringGlobalStats } from './MonitoringGlobalStats';
 import { PoolCatalogGrid } from './PoolCatalogGrid';
-import { PoolDrillDownView } from './PoolDrillDownView';
+import { PoolDetailSidebar } from './PoolDetailSidebar';
 
 export default function Monitoring() {
   const {
@@ -17,6 +15,7 @@ export default function Monitoring() {
     pools,
     filteredPools,
     selectedPool,
+    selectedPoolId,
     setSelectedPoolId,
     searchQuery,
     setSearchQuery,
@@ -30,7 +29,6 @@ export default function Monitoring() {
     return (
       <SkeletonPage label="Memuat monitoring kuota kolam">
         <SkeletonHeader />
-        <SkeletonStats count={4} />
         <SkeletonTable rows={4} cols={3} />
       </SkeletonPage>
     );
@@ -40,37 +38,27 @@ export default function Monitoring() {
     <div className="space-y-5 pb-12">
       <PageHeader
         title="Monitoring Kuota & Alokasi Pelatih"
-        subtitle="Analisis beban kerja pelatih dan jumlah murid untuk mengontrol pembukaan pendaftaran pelatih baru"
+        subtitle={`${pools.length} Kolam · ${globalStats.totalActiveInstructors} Pelatih Aktif · ${globalStats.totalActiveStudents} Murid Aktif`}
       />
 
-      {!selectedPool && (
-        <MonitoringGlobalStats
-          totalInstructors={globalStats.totalActiveInstructors}
-          totalStudents={globalStats.totalActiveStudents}
-          totalPools={pools.length}
-        />
-      )}
-
-      {selectedPool ? (
-        <PoolDrillDownView
-          pool={selectedPool}
-          onBack={() => setSelectedPoolId(null)}
-          onToggleCoachStatus={handleToggleCoachStatus}
-          isToggling={togglingId === selectedPool.id}
-        />
-      ) : (
+      <div className="grid grid-cols-1 lg:grid-cols-[1fr_420px] xl:grid-cols-[1fr_460px] gap-5 items-start">
         <PoolCatalogGrid
           pools={filteredPools}
+          selectedPoolId={selectedPoolId}
           searchQuery={searchQuery}
           onSearchChange={setSearchQuery}
           statusFilter={statusFilter}
           onStatusFilterChange={setStatusFilter}
-          onSelectPool={(id) => {
-            setSelectedPoolId(id);
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-          }}
+          onSelectPool={setSelectedPoolId}
         />
-      )}
+
+        <PoolDetailSidebar
+          pool={selectedPool}
+          onClose={() => setSelectedPoolId(null)}
+          onToggleCoachStatus={handleToggleCoachStatus}
+          isToggling={togglingId === selectedPool?.id}
+        />
+      </div>
     </div>
   );
 }
