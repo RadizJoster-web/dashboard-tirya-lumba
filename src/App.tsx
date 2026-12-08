@@ -31,6 +31,7 @@ const Lokasi = lazy(() => import('./pages/Lokasi'));
 const Paket = lazy(() => import('./pages/Paket'));
 const Pelatih = lazy(() => import('./pages/Pelatih'));
 const PelatihDetail = lazy(() => import('./pages/Pelatih/Detail'));
+const PelatihJadwal = lazy(() => import('./pages/Pelatih/Jadwal'));
 const Pengelola = lazy(() => import('./pages/Pengelola'));
 const Absensi = lazy(() => import('./pages/Absensi'));
 const Siswa = lazy(() => import('./pages/Siswa'));
@@ -109,6 +110,7 @@ export default function App() {
               />
               <Route path="pelatih" element={<Pelatih />} />
               <Route path="pelatih/:id" element={<PelatihDetail />} />
+              <Route path="pelatih/:id/jadwal" element={<PelatihJadwal />} />
               <Route
                 path="pengelola"
                 element={

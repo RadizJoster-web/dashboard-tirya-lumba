@@ -63,6 +63,7 @@ export default function Pelatih() {
       <PelatihTable
         rows={pageRows}
         onSelectDetail={(id) => navigate(`/pelatih/${id}`)}
+        onSelectSchedule={(id) => navigate(`/pelatih/${id}/jadwal`)}
       />
 
       <PelatihPagination

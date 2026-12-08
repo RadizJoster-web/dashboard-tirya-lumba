@@ -75,9 +75,21 @@ export interface ServerInstructor {
   isActive: boolean;
 }
 
+export interface ServerInstructorScheduleItem {
+  id: string;
+  dayOfWeek: string;
+  sessionName: string;
+  locationId: string;
+  startTime?: string | null;
+  endTime?: string | null;
+  totalStudents?: number;
+  location?: { id: string; name: string } | null;
+}
+
 export interface ServerInstructorDetail extends ServerInstructor {
   email?: string;
   isVerified?: boolean;
+  schedules?: ServerInstructorScheduleItem[];
   instructorProfile?: {
     shortBio?: string;
     license?: string;

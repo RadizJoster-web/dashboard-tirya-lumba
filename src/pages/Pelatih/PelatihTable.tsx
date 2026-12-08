@@ -9,18 +9,20 @@ import type { ServerInstructor } from '../../lib/api/types';
 interface PelatihTableProps {
   rows: ServerInstructor[];
   onSelectDetail: (id: string) => void;
+  onSelectSchedule: (id: string) => void;
 }
 
 export default function PelatihTable({
   rows,
   onSelectDetail,
+  onSelectSchedule,
 }: PelatihTableProps) {
   const columns = useMemo<DataTableColumn<ServerInstructor>[]>(
     () => [
       {
         key: 'fullName',
         header: 'Instruktur / Pelatih',
-        width: '38%',
+        width: '34%',
         primary: true,
         render: (r) => {
           const photo = assetUrl(r.profilePictureUrl);
@@ -52,7 +54,7 @@ export default function PelatihTable({
       {
         key: 'phone',
         header: 'No. Telepon',
-        width: '24%',
+        width: '20%',
         render: (r) => (
           <span className="text-xs font-medium text-[#1D3557] tabular-nums">
             {r.phone || '-'}
@@ -62,16 +64,16 @@ export default function PelatihTable({
       {
         key: 'isActive',
         header: 'Status Mengajar',
-        width: '20%',
+        width: '18%',
         render: (r) => <StatusBadge active={r.isActive} />,
       },
       {
         key: 'aksi',
         header: 'Aksi',
-        width: '18%',
+        width: '28%',
         asActions: true,
         render: (r) => (
-          <div className="flex items-center">
+          <div className="flex items-center gap-1.5">
             <Button
               variant="ghost"
               size="sm"
@@ -79,11 +81,18 @@ export default function PelatihTable({
             >
               Detail Profil
             </Button>
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={() => onSelectSchedule(r.id)}
+            >
+              Detail Jadwal
+            </Button>
           </div>
         ),
       },
     ],
-    [onSelectDetail],
+    [onSelectDetail, onSelectSchedule],
   );
 
   return (
