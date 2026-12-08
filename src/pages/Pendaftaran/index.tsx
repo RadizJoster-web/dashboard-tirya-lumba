@@ -26,7 +26,7 @@ export default function Pendaftaran() {
   } = usePendaftaranData();
 
   const [tipeAntrean, setTipeAntrean] = useState<TipeAntrean>('Semua');
-  const [statusFilter, setStatusFilter] = useState<StatusAntrean>('ALL');
+  const [statusFilter, setStatusFilter] = useState<StatusAntrean>('PENDING');
   const [page, setPage] = useState(1);
   const [rejectTarget, setRejectTarget] = useState<ServerRegistration | null>(null);
 

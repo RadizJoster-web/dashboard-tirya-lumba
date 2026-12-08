@@ -11,10 +11,10 @@ export default function Login() {
   const [formError, setFormError] = useState('');
   const [busy, setBusy] = useState(false);
 
-  async function handleLogin({ email, password, remember }: LoginCredentials) {
+  async function handleLogin({ email, password }: LoginCredentials) {
     setFormError('');
     setBusy(true);
-    const result = await authenticate(email, password, remember);
+    const result = await authenticate(email, password, true);
     setBusy(false);
     if (!result.ok) {
       setFormError(result.message);

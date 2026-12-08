@@ -6,7 +6,6 @@ import BrandLogo from '../../components/layout/BrandLogo';
 export interface LoginCredentials {
   email: string;
   password: string;
-  remember: boolean;
 }
 
 interface LoginFormProps {
@@ -22,7 +21,6 @@ export default function LoginForm({
 }: LoginFormProps) {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
-  const [remember, setRemember] = useState(false);
   const [userError, setUserError] = useState('');
   const [passError, setPassError] = useState('');
 
@@ -37,7 +35,7 @@ export default function LoginForm({
 
     if (!isEmailValid || !isPassValid) return;
 
-    onSubmit({ email: u, password, remember });
+    onSubmit({ email: u, password });
   }
 
   return (
@@ -83,18 +81,6 @@ export default function LoginForm({
             }}
             error={passError}
           />
-
-          <div className="flex items-center justify-between text-xs pt-1">
-            <label className="flex items-center gap-2 font-medium text-slate-600 cursor-pointer select-none">
-              <input
-                type="checkbox"
-                checked={remember}
-                onChange={(e) => setRemember(e.target.checked)}
-                className="h-4 w-4 rounded border-gray-300 accent-[#0077B6]"
-              />
-              Ingat sesi login
-            </label>
-          </div>
 
           {formError && (
             <div className="rounded-lg border border-red-200 bg-red-50 p-3 text-xs font-semibold text-[#FF6F59]">
