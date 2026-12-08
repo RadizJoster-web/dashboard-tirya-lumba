@@ -41,24 +41,22 @@ export default function Monitoring() {
         subtitle={`${pools.length} Kolam · ${globalStats.totalActiveInstructors} Pelatih Aktif · ${globalStats.totalActiveStudents} Murid Aktif`}
       />
 
-      <div className="grid grid-cols-1 lg:grid-cols-[1fr_500px] xl:grid-cols-[1fr_560px] gap-5 items-start">
-        <PoolCatalogGrid
-          pools={filteredPools}
-          selectedPoolId={selectedPoolId}
-          searchQuery={searchQuery}
-          onSearchChange={setSearchQuery}
-          statusFilter={statusFilter}
-          onStatusFilterChange={setStatusFilter}
-          onSelectPool={setSelectedPoolId}
-        />
+      <PoolCatalogGrid
+        pools={filteredPools}
+        selectedPoolId={selectedPoolId}
+        searchQuery={searchQuery}
+        onSearchChange={setSearchQuery}
+        statusFilter={statusFilter}
+        onStatusFilterChange={setStatusFilter}
+        onSelectPool={setSelectedPoolId}
+      />
 
-        <PoolDetailSidebar
-          pool={selectedPool}
-          onClose={() => setSelectedPoolId(null)}
-          onToggleCoachStatus={handleToggleCoachStatus}
-          isToggling={togglingId === selectedPool?.id}
-        />
-      </div>
+      <PoolDetailSidebar
+        pool={selectedPool}
+        onClose={() => setSelectedPoolId(null)}
+        onToggleCoachStatus={handleToggleCoachStatus}
+        isToggling={togglingId === selectedPool?.id}
+      />
     </div>
   );
 }
