@@ -41,7 +41,7 @@ export default function Monitoring() {
         subtitle={`${pools.length} Kolam · ${globalStats.totalActiveInstructors} Pelatih Aktif · ${globalStats.totalActiveStudents} Murid Aktif`}
       />
 
-      <div className="grid grid-cols-1 lg:grid-cols-[1fr_420px] xl:grid-cols-[1fr_460px] gap-5 items-start">
+      <div className="grid grid-cols-1 lg:grid-cols-[1fr_500px] xl:grid-cols-[1fr_560px] gap-5 items-start">
         <PoolCatalogGrid
           pools={filteredPools}
           selectedPoolId={selectedPoolId}
