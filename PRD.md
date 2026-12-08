@@ -1,8 +1,8 @@
 # Frontend Dasbor Manajemen PRD — PT Tirya Lumba
 ## Dokumen Kebutuhan Produk & Arsitektur Teknis Dasbor Operasional
 
-> **Status:** Resmi — Versi 2.2  
-> **Framework:** React 19, Vite (SPA), TypeScript, Tailwind CSS, SWR / Custom Hook `useResource`  
+> **Status:** Resmi — Versi 2.4  
+> **Framework:** React 19, Vite (SPA), TypeScript, Tailwind CSS, Custom Hook `useResource`  
 > **Port Standar:** 5173  
 > **Batasan Kode:** Maksimal 150 baris per file `.ts` / `.tsx`
 
@@ -10,35 +10,16 @@
 
 ## 1. Lingkup Modul & Antarmuka
 
-1. **Autentikasi & Scoping RBAC:**
-   - `SUPER_ADMIN`: Akses penuh lintas cabang dan manajemen global.
-   - `POOL_MANAGER`: Scoped ke lokasi kolam renang yang ditugaskan (`locationId`).
-2. **Monitoring Kapasitas Kolam & Alokasi Pelatih (Fitur Baru):**
-   - **Header Metrik Global:** Ringkasan total pelatih aktif dan murid aktif di seluruh kolam.
-   - **Katalog Kolam Renang (Grid Card):** Menampilkan kartu seluruh kolam renang (foto, nama, badge BUKA/TUTUP pendaftaran pelatih, rasio pelatih & murid).
-   - **Drill-Down View Kolam:**
-     - Toggle switch real-time buka/tutup pendaftaran pelatih (`isCoachRegistrationOpen`).
-     - Metrik spesifik kolam.
-     - Accordion pelatih dengan badge counter jumlah murid aktif.
-     - Sub-list daftar murid binaan per pelatih (nama, paket, tanggal mulai, status aktif).
-3. **Manajemen Kolam Renang Mitra (`/lokasi`):**
-   - Tambah, edit, dan hapus kolam renang beserta foto visual kolam (`imageUrl`) yang tersimpan di Cloudflare R2 folder `locations/`.
-4. **Verifikasi Pendaftaran (`/pendaftaran`):**
-   - Meninjau berkas pendaftaran murid dan pelatih (pas foto, bukti bayar, dokumen CV PDF).
-   - Aksi Setujui (*Approve*) atau Tolak (*Reject*).
-5. **Pencatatan Presensi Berbasis Jadwal Kelas (`/absen`):**
-   - Menampilkan daftar **jadwal kelas** (memiliki pelatih dan $\ge 1$ murid) sesuai cakupan lokasi (`POOL_MANAGER` scoped ke kolamnya, `ADMIN` seluruh kolam dengan label lokasi + filter kolam & hari).
-   - Urutan otomatis berdasarkan **hari ini atau terdekat** (`Hari Ini` / `Besok` / dst.).
-   - Tombol **"Buka Absensi"** hanya aktif saat hari dan jam sesi (`startTime–endTime` WIB) sedang berlangsung; di luar waktu kelas, status terkunci dengan keterangan waktu.
-   - Modal `AbsensiClassModal` menampilkan pelatih & seluruh murid dalam kelas tersebut untuk dicatat kehadirannya (`Hadir` / `Tidak Hadir`), mengurangi `activeSessions` murid secara otomatis.
-6. **Keamanan Modal & Ketahanan Error:**
-   - Seluruh modal formulir (`Modal.tsx`) hanya dapat ditutup via tombol `X` atau tombol aksi footer (`closeOnBackdrop: false`).
-   - Halaman `Pengelola` menampilkan banner error + tombol *"Coba lagi"* jika API gagal, dan sumbu-Y grafik `Overview` dibulatkan ke kelipatan 4 agar interval selalu merata.
-
----
-
-## 2. Strategi Pengambilan Data & Cache Management
-
-- **Vercel Proxy Rewrite:** Seluruh request API diarahkan via Vercel Edge Proxy (`/api/*`).
-- **Revalidate-on-Mount:** Hook `useResource` selalu memicu fresh fetch saat halaman dibuka.
-- **Auto Cache Invalidation:** Setiap eksekusi mutasi (`POST`, `PUT`, `DELETE` via `apiSend`) otomatis memicu pembaruan state lokal sehingga data di tabel dan kartu langsung segar seketika.
+1. **Autentikasi & Profil:** Login tanpa checkbox *"Ingat sesi login"* (sesi otomatis tersimpan); halaman Profil mengambil data dari `GET /api/auth/me`.
+2. **Monitoring Kuota & Alokasi Pelatih (`/monitoring`):**
+   - Tanpa perhitungan rasio dan tanpa kartu statistik terpisah (ringkasan total di subjudul header).
+   - Grid **2 kolom** kartu kolam ringkas: gambar (fallback `/favicon.webp`), nama kolam, status `Buka`/`Tutup`, dan total pelatih & murid.
+   - Detail kolam tampil di **sidebar kanan** (`500px`/`560px`, sticky) pada desktop dan **bottom-sheet `fixed` via portal** setengah layar tanpa backdrop hitam (hanya shadow natural) pada mobile; dapat ditutup via klik di luar area, `Esc`, klik ulang kartu, atau tombol `X`.
+   - Sidebar memuat toggle `Buka`/`Tutup` pendaftaran pelatih dan dropdown guru (gaya accordion halaman `Lokasi`) yang berisi **kartu-kartu kecil murid** (bukan tabel).
+3. **Data Pelatih (`/pelatih`, `/pelatih/:id`, `/pelatih/:id/jadwal`):**
+   - Kolom aksi menampilkan **Detail Profil** dan **Detail Jadwal**.
+   - Halaman Detail Jadwal menampilkan **tabel matriks** kolom hari (`Sen`–`Min`) × baris `Sesi Jam` per kolam beserta jumlah murid aktif.
+4. **Verifikasi Pendaftaran (`/pendaftaran`):** Filter default `PENDING` (`Menunggu`), paginasi 10 item/halaman, dan jadwal Kelas Atlit tampil dalam grid 2 kolom tanpa kata *"Fleksibel"*.
+5. **Data Siswa (`/siswa`, `/siswa/:id`):** Untuk murid kelas Atlit menampilkan status keanggotaan **Bulanan** (tanpa kuota sesi).
+6. **Harga & Paket (`/paket`), Lokasi (`/lokasi`), & Jadwal (`/jadwal`):** Layout 2 kolom horizontal (daftar utama di kiri, sidebar aksi/area/template sesi di kanan). Paket bertipe **Atlit** harus direpresentasikan sebagai sistem **Bulanan** (bukan kuota 4 sesi).
+7. **Presensi Berbasis Kelas (`/absen`):** Dikelompokkan per jadwal kelas aktif, tombol *"Buka Absensi"* aktif sesuai jendela jam sesi WIB.

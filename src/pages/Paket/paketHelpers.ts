@@ -6,9 +6,13 @@ export type ConfigFilter = 'ALL' | 'CONFIGURED' | 'EMPTY';
 export const PACKAGE_TYPES = [
   { value: 'Reguler', label: 'Reguler', hint: '2–7 murid / pelatih' },
   { value: 'Privat', label: 'Privat', hint: '1 murid : 1 pelatih' },
-  { value: 'Atlit', label: 'Atlit / Club', hint: 'Jadwal fleksibel bulanan' },
+  { value: 'Atlit', label: 'Atlit / Club', hint: 'Program bulanan 2×/minggu' },
   { value: 'Ektrakurikuler', label: 'Ekstrakurikuler', hint: 'Kerjasama sekolah' },
 ] as const;
+
+export function isAtlitPackage(type?: string | null): boolean {
+  return /(atlit|prestasi)/i.test((type ?? '').trim());
+}
 
 export const AGE_CATEGORIES: Array<{ value: AgeCategory; label: string; short: string }> = [
   { value: 'ALL', label: 'Semua Usia', short: 'Semua Usia' },

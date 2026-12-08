@@ -1,6 +1,6 @@
 import { ChevronRight } from 'lucide-react';
 import { formatRp } from '../../lib/format';
-import { ageShortLabel } from './paketHelpers';
+import { ageShortLabel, isAtlitPackage } from './paketHelpers';
 import type { EnrichedPoolLocation } from './usePaketData';
 
 interface PaketPoolCardProps {
@@ -57,7 +57,9 @@ export default function PaketPoolCard({ loc, onSelect }: PaketPoolCardProps) {
                       {pkg.type}
                       {ageTag ? ` (${ageTag})` : ''}
                     </strong>{' '}
-                    <span className="text-slate-400">· {pkg.sessionCount ?? 4}x</span>
+                    <span className="text-slate-400">
+                      · {isAtlitPackage(pkg.type) ? '/bln' : `${pkg.sessionCount ?? 4}x`}
+                    </span>
                   </span>
                   <span className="font-display font-bold text-[#1D3557] tabular-nums shrink-0">
                     {formatRp(pkg.price)}

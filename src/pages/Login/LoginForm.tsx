@@ -58,7 +58,7 @@ export default function LoginForm({
             name="email"
             type="email"
             autoComplete="email"
-            placeholder="admin@tiryalumba.com"
+            placeholder="admin@tiryalumba.id"
             value={email}
             onChange={(e) => {
               setEmail(e.target.value);

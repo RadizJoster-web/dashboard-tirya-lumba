@@ -60,7 +60,7 @@ export default function SiswaDetail() {
     <div className="space-y-5 pb-12 max-w-5xl">
       <PageHeader
         title="Detail Siswa"
-        subtitle="Informasi pribadi, kuota sesi aktif, riwayat pendaftaran, dan catatan kehadiran"
+        subtitle="Informasi pribadi, status paket, riwayat pendaftaran, dan catatan kehadiran"
       />
       <BackLink label="Kembali ke Daftar Siswa" to="/siswa" />
 

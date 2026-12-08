@@ -1,7 +1,7 @@
 import { Button } from '../../components/ui';
 import { formatRp } from '../../lib/format';
 import type { ServerPackage } from '../../lib/api/types';
-import { ageLabel, getPackageBadgeClass } from './paketHelpers';
+import { ageLabel, getPackageBadgeClass, isAtlitPackage } from './paketHelpers';
 
 interface PaketCardItemProps {
   pkg: ServerPackage;
@@ -26,7 +26,7 @@ export default function PaketCardItem({ pkg, saving, onEdit, onDelete }: PaketCa
               {ageLabel(pkg.ageCategory)}
             </span>
             <span className="rounded-full bg-slate-100 px-2.5 py-0.5 text-[11px] font-semibold text-[#1D3557]">
-              {pkg.sessionCount ?? 4} Pertemuan
+              {isAtlitPackage(pkg.type) ? 'Per Bulan' : `${pkg.sessionCount ?? 4} Pertemuan`}
             </span>
           </div>
 
