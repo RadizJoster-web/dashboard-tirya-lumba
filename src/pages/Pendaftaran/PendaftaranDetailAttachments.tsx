@@ -60,9 +60,7 @@ export const PendaftaranDetailAttachments: React.FC<AttachmentsProps> = ({
                 <div>
                   <span className="font-semibold text-slate-500">Metode: </span>
                   <span className="font-bold text-[#1D3557]">
-                    {detail.paymentMethod === 'BANK_TRANSFER'
-                      ? 'Transfer Bank'
-                      : detail.paymentMethod || '-'}
+                    {detail.paymentMethod === 'BANK_TRANSFER' ? `Transfer Bank${detail.paymentChannelName ? ` — ${detail.paymentChannelName}` : ''}` : detail.paymentMethod === 'QRIS' ? `Uang Digital / QRIS${detail.paymentChannelName ? ` — ${detail.paymentChannelName}` : ''}` : detail.paymentMethod === 'CASH' ? 'Tunai di Kolam' : detail.paymentMethod || '-'}
                   </span>
                 </div>
                 {paymentProofLink && (

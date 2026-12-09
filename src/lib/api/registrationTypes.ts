@@ -20,6 +20,8 @@ export interface ServerRegistrationDetail extends ServerRegistration {
   firstMeetDate?: string | null;
   firstMeetSession?: string | null;
   paymentMethod?: string | null;
+  paymentChannelId?: string | null;
+  paymentChannelName?: string | null;
   package?: { id: string; type: string; ageCategory?: string; price: number; registrationFee?: number; sessionCount?: number } | null;
   location?: { id: string; name: string } | null;
   instructor?: { id: string; fullName: string; phone?: string } | null;
