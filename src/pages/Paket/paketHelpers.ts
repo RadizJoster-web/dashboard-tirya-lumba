@@ -6,13 +6,7 @@ export type ConfigFilter = 'ALL' | 'CONFIGURED' | 'EMPTY';
 export const PACKAGE_TYPES = [
   { value: 'Reguler', label: 'Reguler', hint: '2–7 murid / pelatih' },
   { value: 'Privat', label: 'Privat', hint: '1 murid : 1 pelatih' },
-  { value: 'Atlit', label: 'Atlit / Club', hint: 'Program bulanan 2×/minggu' },
-  { value: 'Ektrakurikuler', label: 'Ekstrakurikuler', hint: 'Kerjasama sekolah' },
 ] as const;
-
-export function isAtlitPackage(type?: string | null): boolean {
-  return /(atlit|prestasi)/i.test((type ?? '').trim());
-}
 
 export const AGE_CATEGORIES: Array<{ value: AgeCategory; label: string; short: string }> = [
   { value: 'ALL', label: 'Semua Usia', short: 'Semua Usia' },
@@ -23,8 +17,6 @@ export const AGE_CATEGORIES: Array<{ value: AgeCategory; label: string; short: s
 const TYPE_ORDER: Record<string, number> = {
   Reguler: 1,
   Privat: 2,
-  Atlit: 3,
-  Ektrakurikuler: 4,
 };
 
 const AGE_ORDER: Record<string, number> = {
@@ -54,14 +46,6 @@ export function ageShortLabel(cat?: string): string {
 }
 
 export function getPackageBadgeClass(type: string): string {
-  switch (type) {
-    case 'Privat':
-      return 'bg-indigo-50 text-indigo-700';
-    case 'Atlit':
-      return 'bg-amber-50 text-amber-800';
-    case 'Ektrakurikuler':
-      return 'bg-emerald-50 text-emerald-700';
-    default:
-      return 'bg-[#E0FBFC] text-[#0077B6]';
-  }
+  if (type === 'Privat') return 'bg-indigo-50 text-indigo-700';
+  return 'bg-[#E0FBFC] text-[#0077B6]';
 }

@@ -3,7 +3,7 @@ import { Button, Modal } from '../../components/ui';
 import { formatRp } from '../../lib/format';
 import type { ServerPackage } from '../../lib/api/types';
 import PaketRadioPickers from './PaketRadioPickers';
-import { isAtlitPackage, type AgeCategory } from './paketHelpers';
+import type { AgeCategory } from './paketHelpers';
 import type { PackagePayload } from './usePaketData';
 
 interface PaketFormModalProps {
@@ -21,7 +21,7 @@ const INPUT =
 export default function PaketFormModal({
   locationId, locationName, initial, saving, onClose, onSubmit,
 }: PaketFormModalProps) {
-  const [type, setType] = useState(initial?.type ?? 'Reguler');
+  const [type, setType] = useState(initial?.type === 'Privat' ? 'Privat' : 'Reguler');
   const [ageCategory, setAgeCategory] = useState<AgeCategory>(initial?.ageCategory ?? 'ALL');
   const [sessionCount, setSessionCount] = useState(String(initial?.sessionCount ?? 4));
   const [price, setPrice] = useState(initial ? String(initial.price) : '');
@@ -29,7 +29,6 @@ export default function PaketFormModal({
   const [description, setDescription] = useState(initial?.description ?? '');
   const [priceError, setPriceError] = useState('');
 
-  const isAtlit = isAtlitPackage(type);
   const numPrice = Number(price) || 0;
   const numRegFee = Math.max(0, Number(registrationFee) || 0);
 
@@ -39,7 +38,7 @@ export default function PaketFormModal({
       setPriceError('Masukkan biaya kursus minimal Rp 1.000.');
       return;
     }
-    const numSessions = isAtlit ? 8 : Math.min(16, Math.max(1, Number(sessionCount) || 4));
+    const numSessions = Math.min(16, Math.max(1, Number(sessionCount) || 4));
     await onSubmit({
       locationId,
       type: type.trim(),
@@ -73,7 +72,7 @@ export default function PaketFormModal({
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
           <div>
             <label htmlFor="pkg-price" className="block text-[11px] font-bold uppercase tracking-wider text-slate-500">
-              {isAtlit ? 'Biaya Iuran / Bulan (Rp) *' : 'Biaya Iuran / Kursus (Rp) *'}
+              Biaya Iuran / Kursus (Rp) *
             </label>
             <input
               id="pkg-price" name="price" type="text" inputMode="numeric" required autoFocus={!initial}
@@ -103,35 +102,26 @@ export default function PaketFormModal({
           </div>
 
           <div>
-            <span className="block text-[11px] font-bold uppercase tracking-wider text-slate-500">
-              {isAtlit ? 'Sistem Paket' : 'Jumlah Sesi (1–16) *'}
-            </span>
-            {isAtlit ? (
-              <div className="mt-1 rounded-xl border border-amber-200 bg-amber-50/70 px-3 py-2 text-xs text-amber-900">
-                <strong className="block">Per Bulan (2×/minggu)</strong>
-                <span className="text-[11px] text-amber-800/90">Tidak memakai kuota sesi.</span>
-              </div>
-            ) : (
-              <>
-                <input
-                  id="pkg-sessions" name="sessionCount" type="number" min={1} max={16} required
-                  value={sessionCount} onChange={(e) => setSessionCount(e.target.value)}
-                  className={`${INPUT} tabular-nums`}
-                />
-                <div className="mt-1 flex items-center gap-1">
-                  {[4, 8, 12, 16].map((n) => (
-                    <button
-                      key={n} type="button" onClick={() => setSessionCount(String(n))}
-                      className={`rounded-md px-1.5 py-0.5 text-[10px] font-bold cursor-pointer ${
-                        Number(sessionCount) === n ? 'bg-[#0077B6] text-white' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
-                      }`}
-                    >
-                      {n}x
-                    </button>
-                  ))}
-                </div>
-              </>
-            )}
+            <label htmlFor="pkg-sessions" className="block text-[11px] font-bold uppercase tracking-wider text-slate-500">
+              Jumlah Sesi (1–16) *
+            </label>
+            <input
+              id="pkg-sessions" name="sessionCount" type="number" min={1} max={16} required
+              value={sessionCount} onChange={(e) => setSessionCount(e.target.value)}
+              className={`${INPUT} tabular-nums`}
+            />
+            <div className="mt-1 flex items-center gap-1">
+              {[4, 8, 12, 16].map((n) => (
+                <button
+                  key={n} type="button" onClick={() => setSessionCount(String(n))}
+                  className={`rounded-md px-1.5 py-0.5 text-[10px] font-bold cursor-pointer ${
+                    Number(sessionCount) === n ? 'bg-[#0077B6] text-white' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+                  }`}
+                >
+                  {n}x
+                </button>
+              ))}
+            </div>
           </div>
         </div>
 
@@ -142,7 +132,7 @@ export default function PaketFormModal({
           <textarea
             id="pkg-desc" name="description" rows={2} value={description}
             onChange={(e) => setDescription(e.target.value)}
-            placeholder="Contoh: Include kartu member, T-shirt, topi renang · Minimal 3 siswa"
+            placeholder="Contoh: Include kartu member, T-shirt, topi renang"
             className={INPUT}
           />
         </div>

@@ -2,7 +2,7 @@ import { AlertTriangle } from 'lucide-react';
 import { Button, Modal } from '../../components/ui';
 import { formatRp } from '../../lib/format';
 import type { ServerPackage } from '../../lib/api/types';
-import { ageLabel, isAtlitPackage } from './paketHelpers';
+import { ageLabel } from './paketHelpers';
 
 interface PaketDeleteModalProps {
   pkg: ServerPackage;
@@ -52,7 +52,7 @@ export default function PaketDeleteModal({
 
         <div className="rounded-xl border border-slate-100 bg-slate-50 px-3.5 py-2.5 text-xs flex items-center justify-between">
           <span className="text-slate-500 font-medium">
-            {pkg.type} · {isAtlitPackage(pkg.type) ? 'Bulanan' : `${pkg.sessionCount ?? 4} Sesi`}
+            {pkg.type} · {pkg.sessionCount ?? 4} Sesi
           </span>
           <span className="font-display font-bold text-[#1D3557] tabular-nums">
             {formatRp(pkg.price)}

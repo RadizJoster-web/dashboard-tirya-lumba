@@ -23,9 +23,7 @@ export const StudentSubTable: React.FC<StudentSubTableProps> = ({
 
   return (
     <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-      {students.map((st) => {
-        const isAtlit = /(atlit|prestasi)/i.test(st.packageName || '');
-        return (
+      {students.map((st) => (
           <div
             key={st.id}
             className="rounded-xl border border-gray-200 bg-white p-3 space-y-2 shadow-2xs"
@@ -59,7 +57,7 @@ export const StudentSubTable: React.FC<StudentSubTableProps> = ({
                 {st.packageName}
               </span>
               <span className="font-bold text-[#1D3557] shrink-0 tabular-nums">
-                {isAtlit ? 'Bulanan' : `${st.activeSessions} Sesi`}
+                {st.activeSessions} Sesi
               </span>
             </div>
 
@@ -71,8 +69,7 @@ export const StudentSubTable: React.FC<StudentSubTableProps> = ({
               </span>
             </div>
           </div>
-        );
-      })}
+      ))}
     </div>
   );
 };

@@ -15,7 +15,6 @@ export interface ClassMemberItem {
   nama: string;
   peran: 'Pelatih' | 'Murid';
   status: 'Hadir' | 'Tidak Hadir';
-  isAtlit?: boolean;
 }
 
 export interface ClassScheduleItem {
