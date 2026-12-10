@@ -10,6 +10,7 @@ const API_BASE = rawApiBase.endsWith('/api')
   ? rawApiBase
   : rawApiBase.replace(/\/+$/, '') + '/api';
 const TIMEOUT_MS = 8000;
+const UPLOAD_TIMEOUT_MS = 45000;
 
 export function assetUrl(path?: string): string {
   if (!path) return '';
@@ -54,11 +55,13 @@ interface Envelope<T> {
 export async function apiRequest<T>(
   path: string,
   init?: RequestInit,
-  timeoutMs: number = TIMEOUT_MS,
+  timeoutMs?: number,
   allowRawResponse = false,
 ): Promise<T> {
+  const effectiveTimeout =
+    timeoutMs ?? (init?.body instanceof FormData ? UPLOAD_TIMEOUT_MS : TIMEOUT_MS);
   const controller = new AbortController();
-  const timer = window.setTimeout(() => controller.abort(), timeoutMs);
+  const timer = window.setTimeout(() => controller.abort(), effectiveTimeout);
   const headers = new Headers(init?.headers);
   const token = getToken();
   if (token) headers.set('Authorization', `Bearer ${token}`);
