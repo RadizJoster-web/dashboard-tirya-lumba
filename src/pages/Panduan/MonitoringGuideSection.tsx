@@ -1,70 +1,65 @@
-import { Activity, AlertCircle, Lock, Unlock } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { ArrowUpRight, Lock, Unlock } from 'lucide-react';
 import { Card } from '../../components/ui';
 
 export function MonitoringGuideSection() {
   return (
-    <Card className="p-5 sm:p-6 space-y-5">
-      <div className="flex items-start gap-3">
-        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#E0FBFC] text-[#0077B6]">
-          <Activity size={20} />
-        </div>
-        <div>
-          <span className="inline-block rounded-full bg-sky-50 px-2.5 py-0.5 text-[11px] font-bold text-[#0077B6] mb-1">
-            Khusus Admin Pusat
-          </span>
-          <h2 className="font-display text-lg font-bold text-[#1D3557]">
-            1. Monitoring Kuota &amp; Kontrol Pendaftaran Pelatih
-          </h2>
-          <p className="text-xs text-slate-500 mt-0.5">
-            Pantau sebaran pelatih dan murid di setiap kolam serta atur buka/tutup lowongan pelatih baru.
+    <Card
+      title="1. Monitoring Kuota & Kontrol Pendaftaran Pelatih"
+      subtitle="Pantau rasio pelatih terhadap murid di setiap kolam dan atur status buka/tutup lowongan pelatih."
+      action={
+        <Link
+          to="/monitoring"
+          className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-semibold text-[#0077B6] hover:bg-[#E0FBFC] hover:border-[#00B4D8]/40 transition-colors"
+        >
+          <span>Buka Monitoring</span>
+          <ArrowUpRight size={14} />
+        </Link>
+      }
+      bodyClassName="space-y-5"
+    >
+      <div className="grid gap-4 lg:grid-cols-2">
+        <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-4 space-y-3">
+          <p className="text-xs font-bold uppercase tracking-wider text-slate-500">
+            Fungsi &amp; Contoh Real Case
           </p>
-        </div>
-      </div>
-
-      <div className="grid gap-4 md:grid-cols-2">
-        <div className="rounded-xl border border-slate-200/80 bg-slate-50/70 p-4 space-y-2">
-          <h3 className="text-sm font-bold text-[#1D3557]">Fungsi Utama</h3>
-          <p className="text-xs leading-relaxed text-slate-600">
-            Menampilkan kondisi beban operasional tiap kolam secara ringkas: jumlah pelatih aktif, jumlah murid aktif,
-            dan daftar murid yang dibimbing oleh masing-masing pelatih (klik kartu kolam untuk membuka panel detail).
+          <p className="text-sm text-slate-700 leading-6">
+            Menampilkan ringkasan jumlah pelatih aktif dan murid aktif per kolam. Klik kartu kolam untuk membuka panel
+            detail berisi daftar pelatih beserta murid yang dibimbingnya.
           </p>
-          <div className="rounded-lg bg-white border border-slate-200/70 p-3 text-xs text-slate-600 space-y-1">
-            <p className="font-bold text-[#0077B6]">Contoh Real Case:</p>
-            <p className="leading-relaxed">
-              Di <strong>Kolam Graha Raya</strong> terlihat ada <strong>28 murid aktif</strong> tetapi hanya ditangani
-              <strong> 2 pelatih</strong>, sementara di kolam lain 5 pelatih hanya menangani 10 murid. Dari sini Admin
-              bisa langsung membuka rekrutmen pelatih di Graha Raya agar kapasitas kelas Reguler (maks. 7 murid/sesi)
-              tidak cepat penuh.
-            </p>
+          <div className="rounded-lg border-l-4 border-[#0077B6] bg-white p-3.5 text-sm text-slate-700 leading-6 shadow-2xs">
+            <p className="text-xs font-bold text-[#0077B6] mb-1">Contoh Kasus Nyata</p>
+            Di <strong>Kolam Graha Raya</strong> tercatat <strong>28 murid aktif</strong> dengan hanya{' '}
+            <strong>2 pelatih</strong>, sedangkan kolam lain memiliki 5 pelatih untuk 10 murid. Admin dapat segera
+            membuka lowongan pelatih di Graha Raya agar kuota kelas Reguler (maks. 7 murid/sesi) tidak cepat penuh.
           </div>
         </div>
 
-        <div className="rounded-xl border border-slate-200/80 bg-slate-50/70 p-4 space-y-3">
-          <h3 className="text-sm font-bold text-[#1D3557]">Fungsi Tombol Switch (Buka / Tutup Kolam)</h3>
-          <p className="text-xs leading-relaxed text-slate-600">
-            Tombol switch di setiap kartu kolam mengatur apakah kolam tersebut <strong>menerima pendaftaran pelatih baru</strong> di Landing Page (<code>/daftar/guru</code>) atau tidak.
+        <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-4 space-y-3">
+          <p className="text-xs font-bold uppercase tracking-wider text-slate-500">
+            Tombol Switch Buka / Tutup Pendaftaran Pelatih
           </p>
-          <div className="space-y-2 text-xs">
-            <div className="flex items-start gap-2.5 rounded-lg bg-emerald-50/80 border border-emerald-200/70 p-2.5">
-              <Unlock size={15} className="text-emerald-600 shrink-0 mt-0.5" />
-              <p className="text-emerald-950 leading-relaxed">
-                <strong>Posisi BUKA (Aktif):</strong> Kolam muncul di pilihan pendaftaran pelatih. Gunakan saat jumlah
-                murid meningkat, ada kolam mitra baru, atau pelatih di kolam tersebut berkurang.
+          <p className="text-sm text-slate-700 leading-6">
+            Switch pada tiap kolam mengatur apakah kolam tersebut menerima pendaftar pelatih baru di{' '}
+            <code className="rounded bg-slate-200/70 px-1.5 py-0.5 text-xs text-[#1D3557]">/daftar/guru</code>.
+          </p>
+          <div className="space-y-2.5 text-sm">
+            <div className="flex items-start gap-2.5 rounded-lg border border-emerald-200 bg-emerald-50/70 p-3">
+              <Unlock size={16} className="text-emerald-700 shrink-0 mt-0.5" />
+              <p className="text-emerald-950 leading-5">
+                <strong>BUKA:</strong> Kolam tampil di form pendaftaran pelatih. Aktifkan saat murid bertambah, kolam
+                mitra baru dibuka, atau jumlah pelatih berkurang.
               </p>
             </div>
-            <div className="flex items-start gap-2.5 rounded-lg bg-rose-50/80 border border-rose-200/70 p-2.5">
-              <Lock size={15} className="text-rose-600 shrink-0 mt-0.5" />
-              <p className="text-rose-950 leading-relaxed">
-                <strong>Posisi TUTUP (Nonaktif):</strong> Calon pelatih <strong>tidak bisa mendaftar</strong> menjadi
-                guru di kolam ini. Gunakan saat jumlah pelatih sudah mencukupi agar tidak terjadi penumpukan pelatih
-                tanpa murid. Jika seluruh kolam ditutup, form daftar pelatih otomatis tertutup.
+            <div className="flex items-start gap-2.5 rounded-lg border border-rose-200 bg-rose-50/70 p-3">
+              <Lock size={16} className="text-rose-700 shrink-0 mt-0.5" />
+              <p className="text-rose-950 leading-5">
+                <strong>TUTUP:</strong> Calon pelatih <strong>tidak dapat mendaftar</strong> di kolam ini. Gunakan saat
+                jumlah pelatih sudah cukup agar tidak menumpuk tanpa murid. Menutup switch tidak mengganggu jadwal murid
+                yang sedang berjalan.
               </p>
             </div>
           </div>
-          <p className="flex items-center gap-1.5 text-[11px] text-slate-500">
-            <AlertCircle size={13} className="text-amber-500 shrink-0" />
-            <span>Menutup switch hanya menghentikan pendaftaran pelatih baru, tidak mengganggu jadwal murid yang sudah berjalan.</span>
-          </p>
         </div>
       </div>
     </Card>
