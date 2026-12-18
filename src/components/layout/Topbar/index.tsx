@@ -20,7 +20,9 @@ const ROUTE_TITLES: Record<string, string> = {
   '/jadwal': 'Penjadwalan & Sesi Kolam',
   '/lokasi': 'Master Wilayah & Lokasi',
   '/paket': 'Master Paket Kursus',
+  '/pembayaran': 'Manajemen Pembayaran',
   '/pengelola': 'Manajemen Pengelola Kolam',
+  '/panduan': 'Panduan Operasional',
   '/profil': 'Profil Pengguna',
 };
 

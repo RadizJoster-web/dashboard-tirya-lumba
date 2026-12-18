@@ -38,6 +38,7 @@ const Absensi = lazy(() => import('./pages/Absensi'));
 const Siswa = lazy(() => import('./pages/Siswa'));
 const SiswaDetail = lazy(() => import('./pages/Siswa/Detail'));
 const Profil = lazy(() => import('./pages/Profil'));
+const Panduan = lazy(() => import('./pages/Panduan'));
 
 export default function App() {
   return (
@@ -131,6 +132,7 @@ export default function App() {
               <Route path="absen" element={<Absensi />} />
               <Route path="siswa" element={<Siswa />} />
               <Route path="siswa/:id" element={<SiswaDetail />} />
+              <Route path="panduan" element={<Panduan />} />
               <Route path="profil" element={<Profil />} />
             </Route>
           </Routes>

@@ -2,6 +2,7 @@ import { Link, useMatch } from 'react-router-dom';
 import type { LucideIcon } from 'lucide-react';
 import {
   Activity,
+  BookOpen,
   CalendarDays,
   ClipboardCheck,
   CreditCard,
@@ -27,6 +28,7 @@ const ICONS: Record<string, LucideIcon> = {
   '/siswa': GraduationCap,
   '/pelatih': Trophy,
   '/pengelola': ShieldCheck,
+  '/panduan': BookOpen,
   '/profil': UserCircle,
 };
 
@@ -42,6 +44,7 @@ const LABELS: Record<string, string> = {
   '/siswa': 'Siswa',
   '/pelatih': 'Pelatih',
   '/pengelola': 'Pengelola',
+  '/panduan': 'Panduan',
   '/profil': 'Profil Akun',
 };
 

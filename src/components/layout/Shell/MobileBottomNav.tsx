@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link, useMatch } from 'react-router-dom';
 import {
+  BookOpen,
   CalendarDays,
   ClipboardCheck,
   CreditCard,
@@ -46,6 +47,7 @@ export default function MobileBottomNav({ user, pending }: MobileBottomNavProps)
           { path: '/pengelola', label: 'Akun Pengelola', icon: ShieldCheck },
         ]
       : []),
+    { path: '/panduan', label: 'Panduan', icon: BookOpen },
     { path: '/profil', label: 'Profil Saya', icon: UserCircle },
   ];
 

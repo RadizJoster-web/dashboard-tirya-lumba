@@ -7,7 +7,7 @@ import type { SessionUser } from '../../../lib/auth';
 const GROUPS: Array<{ title: string; paths: string[] }> = [
   { title: 'Operasional', paths: ['/overview', '/monitoring', '/pendaftaran', '/siswa', '/pelatih', '/absen'] },
   { title: 'Master Data', paths: ['/jadwal', '/lokasi', '/paket', '/pembayaran', '/pengelola'] },
-  { title: 'Akun', paths: ['/profil'] },
+  { title: 'Bantuan & Akun', paths: ['/panduan', '/profil'] },
 ];
 
 interface SidebarProps {
