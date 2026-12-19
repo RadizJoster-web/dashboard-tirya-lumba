@@ -1,4 +1,4 @@
-import { useMemo } from 'react';
+import { useMemo, useState } from 'react';
 import { toast } from 'sonner';
 import { apiGet, apiSend } from '../../lib/api/client';
 import { useResource } from '../../lib/api/cache';
@@ -12,10 +12,19 @@ const fetchLocations = (): Promise<ServerLocation[]> =>
 
 export interface NewManagerPayload {
   fullName: string;
-  email: string;
   password: string;
   phone: string;
   locationId: string;
+  profilePictureUrl?: string | null;
+  isActive?: boolean;
+}
+
+export interface UpdateManagerPayload {
+  fullName?: string;
+  password?: string;
+  phone?: string;
+  locationId?: string;
+  profilePictureUrl?: string | null;
   isActive?: boolean;
 }
 
@@ -30,37 +39,17 @@ export function usePengelolaData() {
     '/locations',
     fetchLocations,
   );
+  const [saving, setSaving] = useState(false);
 
   const rows = useMemo(() => data ?? [], [data]);
   const locations = useMemo(() => locationData ?? [], [locationData]);
-
   const locationName = useMemo(
     () => new Map(locations.map((l) => [l.id, l.name])),
     [locations],
   );
 
-  const crudRows = useMemo(
-    () =>
-      rows.map((r, i) => ({
-        id: i + 1,
-        serverId: r.id,
-        nama: r.fullName,
-        email: r.email,
-        telp: r.phone ?? '-',
-        lokasi:
-          r.location?.name ??
-          (r.locationId ? locationName.get(r.locationId) ?? '-' : '-'),
-        locationId: r.locationId ?? '',
-      })),
-    [rows, locationName],
-  );
-
-  const locationOptions = useMemo(
-    () => locations.map((l) => ({ value: l.id, label: l.name })),
-    [locations],
-  );
-
   async function addManager(payload: NewManagerPayload): Promise<boolean> {
+    setSaving(true);
     try {
       await apiSend<ServerPoolManager>('/pool-managers', 'POST', payload);
       await reload();
@@ -72,13 +61,16 @@ export function usePengelolaData() {
         { style: { color: '#B3341F' } },
       );
       return false;
+    } finally {
+      setSaving(false);
     }
   }
 
   async function updateManager(
     id: string,
-    payload: Partial<ServerPoolManager>,
+    payload: UpdateManagerPayload,
   ): Promise<boolean> {
+    setSaving(true);
     try {
       await apiSend<ServerPoolManager>(`/pool-managers/${id}`, 'PUT', payload);
       await reload();
@@ -90,10 +82,13 @@ export function usePengelolaData() {
         { style: { color: '#B3341F' } },
       );
       return false;
+    } finally {
+      setSaving(false);
     }
   }
 
   async function deleteManager(id: string): Promise<boolean> {
+    setSaving(true);
     try {
       await apiSend(`/pool-managers/${id}`, 'DELETE');
       await reload();
@@ -105,6 +100,8 @@ export function usePengelolaData() {
         { style: { color: '#B3341F' } },
       );
       return false;
+    } finally {
+      setSaving(false);
     }
   }
 
@@ -112,8 +109,7 @@ export function usePengelolaData() {
     rows,
     locations,
     locationName,
-    crudRows,
-    locationOptions,
+    saving,
     isLoading: isLoading || locationsLoading,
     error,
     reload,

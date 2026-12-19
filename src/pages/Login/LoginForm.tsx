@@ -28,12 +28,14 @@ export default function LoginForm({
     e.preventDefault();
     const u = email.trim();
     const isEmailValid = /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(u);
+    const isPhoneValid = /^[0-9+\s()-]{8,16}$/.test(u);
+    const isIdentifierValid = isEmailValid || isPhoneValid;
     const isPassValid = password.length >= 6;
 
-    setUserError(isEmailValid ? '' : 'Masukkan alamat email yang valid.');
+    setUserError(isIdentifierValid ? '' : 'Masukkan alamat email atau No. HP yang valid.');
     setPassError(isPassValid ? '' : 'Password minimal 6 karakter.');
 
-    if (!isEmailValid || !isPassValid) return;
+    if (!isIdentifierValid || !isPassValid) return;
 
     onSubmit({ email: u, password });
   }
@@ -54,11 +56,11 @@ export default function LoginForm({
         <form onSubmit={handleSubmit} noValidate className="mt-6 space-y-4">
           <Field
             id="email"
-            label="Alamat Email"
+            label="Email atau No. HP"
             name="email"
-            type="email"
-            autoComplete="email"
-            placeholder="admin@tiryalumba.id"
+            type="text"
+            autoComplete="username"
+            placeholder="admin@tiryalumba.id atau 0812xxxx"
             value={email}
             onChange={(e) => {
               setEmail(e.target.value);

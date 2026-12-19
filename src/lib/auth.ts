@@ -11,6 +11,8 @@ export interface SessionUser {
   lokasi?: string;
   userId?: string;
   email?: string;
+  phone?: string;
+  avatarUrl?: string;
 }
 
 const USER_KEY = 'tl_user';
@@ -54,25 +56,28 @@ function roleFromServer(role: string): Role {
 }
 
 export async function authenticate(idRaw: string, password: string, remember: boolean): Promise<LoginOutcome> {
-  const email = idRaw.trim();
-  if (!email.includes('@')) {
-    return { ok: false, message: 'Masukkan email akun yang terdaftar di server.' };
+  const identifier = idRaw.trim();
+  if (!identifier) {
+    return { ok: false, message: 'Masukkan Email atau No. HP akun Anda.' };
   }
 
   try {
-    const data = await apiSend<ServerLogin>('/auth/login', 'POST', { email, password });
+    const data = await apiSend<ServerLogin>('/auth/login', 'POST', { email: identifier, password });
     if (data.user.role !== 'ADMIN' && data.user.role !== 'POOL_MANAGER') {
       clearToken();
       return { ok: false, message: 'Akun ini tidak memiliki akses ke dashboard.' };
     }
     setToken(data.token, remember);
+    const isInternalEmail = data.user.email?.endsWith('@internal.tiryalumba.local');
     const user: SessionUser = {
-      username: data.user.email,
+      username: isInternalEmail ? (data.user.phone || identifier) : data.user.email,
       role: roleFromServer(data.user.role),
-      nama: (data.user as any).fullName || data.user.email,
-      email: data.user.email,
+      nama: data.user.fullName || data.user.email,
+      email: isInternalEmail ? undefined : data.user.email,
+      phone: data.user.phone || undefined,
+      avatarUrl: data.user.profilePictureUrl || undefined,
       userId: data.user.userId,
-      lokasi: (data.user as any).locationName || (data.user as any).lokasi || undefined,
+      lokasi: data.user.locationName || (data.user as any).lokasi || undefined,
     };
     persist(user, jwtExpiry(data.token), remember);
     return { ok: true, user };

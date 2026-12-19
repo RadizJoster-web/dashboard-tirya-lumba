@@ -1,5 +1,6 @@
 import type { RefObject } from 'react';
 import { ChevronDown, LogOut, UserCircle } from 'lucide-react';
+import { assetUrl } from '../../../lib/api/client';
 import { initials } from '../../../lib/format';
 import type { SessionUser } from '../../../lib/auth';
 import { RoleTag } from '../../ui';
@@ -26,6 +27,8 @@ export default function ProfileMenu({
   onLogoutClick,
 }: ProfileMenuProps) {
   const isAdmin = user.role === 'admin';
+  const avatar = assetUrl(user.avatarUrl);
+  const subLabel = isAdmin ? user.email : (user.phone ?? user.username);
 
   return (
     <div className="relative">
@@ -38,12 +41,20 @@ export default function ProfileMenu({
         aria-label="Menu profil"
         className="flex min-h-[38px] items-center gap-2 rounded-full border border-gray-200 bg-white px-2 py-1 text-left transition-all hover:border-gray-300 hover:shadow-2xs cursor-pointer"
       >
-        <span
-          aria-hidden="true"
-          className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-gradient-to-br from-[#0077B6] to-[#00B4D8] font-display text-xs font-bold text-white"
-        >
-          {initials(user.nama)}
-        </span>
+        {avatar ? (
+          <img
+            src={avatar}
+            alt={user.nama}
+            className="h-7 w-7 shrink-0 rounded-full object-cover border border-gray-200"
+          />
+        ) : (
+          <span
+            aria-hidden="true"
+            className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-gradient-to-br from-[#0077B6] to-[#00B4D8] font-display text-xs font-bold text-white"
+          >
+            {initials(user.nama)}
+          </span>
+        )}
         <span className="hidden min-w-0 max-w-[130px] min-[640px]:block">
           <span className="block truncate text-xs font-semibold text-[#1D3557]">
             {user.nama}
@@ -72,9 +83,9 @@ export default function ProfileMenu({
               <p className="m-0 truncate text-sm font-bold text-[#1D3557]">
                 {user.nama}
               </p>
-              {user.email && user.email !== user.nama && (
+              {subLabel && subLabel !== user.nama && (
                 <p className="m-0 truncate text-xs text-slate-400">
-                  {user.email}
+                  {subLabel}
                 </p>
               )}
               <div className="mt-2 flex items-center gap-1.5">

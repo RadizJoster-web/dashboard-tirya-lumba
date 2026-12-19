@@ -1,5 +1,5 @@
 import { Card } from '../../components/ui';
-import { User, Mail, Shield, MapPin } from 'lucide-react';
+import { User, Mail, Phone, Shield, MapPin } from 'lucide-react';
 
 interface ProfilDetailCardProps {
   displayName: string;
@@ -35,8 +35,8 @@ export default function ProfilDetailCard({
 
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 sm:gap-4 py-3.5">
           <div className="flex items-center gap-2 text-slate-400 font-semibold text-xs uppercase tracking-wider sm:w-48 shrink-0">
-            <Mail size={14} className="text-slate-400" />
-            <span>Email Akun</span>
+            {isAdmin ? <Mail size={14} className="text-slate-400" /> : <Phone size={14} className="text-slate-400" />}
+            <span>{isAdmin ? 'Email Akun' : 'No. HP (Login)'}</span>
           </div>
           <div className="font-medium text-[#1D3557] text-sm break-all sm:text-right">
             {displayEmail}

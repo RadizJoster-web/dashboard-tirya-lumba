@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { LogOut } from 'lucide-react';
+import { assetUrl } from '../../../lib/api/client';
 import type { SessionUser } from '../../../lib/auth';
 import { RoleTag } from '../../ui';
 
@@ -20,6 +21,10 @@ export default function SidebarUserCard({ user, collapsed = false, onLogout }: S
     : '?';
 
   const isAdmin = user?.role === 'admin';
+  const avatar = assetUrl(user?.avatarUrl);
+  const subLabel = isAdmin
+    ? (user?.email ?? user?.username ?? '-')
+    : (user?.phone ?? user?.username ?? '-');
 
   if (collapsed) {
     return (
@@ -27,9 +32,15 @@ export default function SidebarUserCard({ user, collapsed = false, onLogout }: S
         <Link
           to="/profil"
           title={`${user?.nama ?? 'Pengguna'} (${isAdmin ? 'Admin' : 'Pengelola'})`}
-          className="grid h-10 w-10 place-items-center rounded-xl bg-gradient-to-br from-[#0077B6] to-[#00B4D8] font-display text-xs font-bold text-white shadow-2xs hover:scale-105 transition-transform"
+          className="h-10 w-10 overflow-hidden rounded-xl shadow-2xs hover:scale-105 transition-transform"
         >
-          {initials}
+          {avatar ? (
+            <img src={avatar} alt={user?.nama ?? 'Profil'} className="h-full w-full object-cover" />
+          ) : (
+            <span className="grid h-full w-full place-items-center bg-gradient-to-br from-[#0077B6] to-[#00B4D8] font-display text-xs font-bold text-white">
+              {initials}
+            </span>
+          )}
         </Link>
         {onLogout && (
           <button
@@ -49,23 +60,28 @@ export default function SidebarUserCard({ user, collapsed = false, onLogout }: S
     <div className="mt-auto hidden flex-col gap-2 pt-4 border-t border-gray-100 min-[861px]:flex">
       <div className="flex flex-col gap-2.5 rounded-xl border border-gray-200 bg-slate-50/80 p-3">
         <div className="flex items-center gap-2.5">
-          <span
-            aria-hidden="true"
-            className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-gradient-to-br from-[#0077B6] to-[#00B4D8] font-display text-xs font-bold text-white shadow-2xs"
-          >
-            {initials}
-          </span>
+          {avatar ? (
+            <img
+              src={avatar}
+              alt={user?.nama ?? 'Profil'}
+              className="h-9 w-9 shrink-0 rounded-lg object-cover border border-gray-200"
+            />
+          ) : (
+            <span
+              aria-hidden="true"
+              className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-gradient-to-br from-[#0077B6] to-[#00B4D8] font-display text-xs font-bold text-white shadow-2xs"
+            >
+              {initials}
+            </span>
+          )}
           <div className="min-w-0 flex-1">
             <span className="block truncate text-xs font-bold text-[#1D3557]">
               {user?.nama ?? 'Pengguna'}
             </span>
-            <span className="block truncate text-[11px] text-slate-500">
-              {user?.email ?? user?.username ?? '-'}
-            </span>
+            <span className="block truncate text-[11px] text-slate-500">{subLabel}</span>
           </div>
         </div>
 
-        {/* Role & Location scoping tag */}
         <div className="flex flex-col gap-1 pt-1 border-t border-gray-200/60">
           <div className="flex items-center justify-between gap-1">
             <RoleTag role={isAdmin ? 'ADMIN' : 'POOL_MANAGER'}>

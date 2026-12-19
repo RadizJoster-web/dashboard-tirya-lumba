@@ -58,8 +58,9 @@ export interface ServerSession {
 export interface ServerPoolManager {
   id: string;
   fullName: string;
-  email: string;
+  email?: string;
   phone?: string;
+  profilePictureUrl?: string | null;
   role: string;
   isVerified: boolean;
   isActive: boolean;
@@ -101,6 +102,11 @@ export interface ServerInstructorDetail extends ServerInstructor {
 export interface ServerUser {
   userId: string;
   email: string;
+  phone?: string | null;
+  fullName?: string;
+  profilePictureUrl?: string | null;
+  locationId?: string | null;
+  locationName?: string | null;
   role: string;
 }
 
@@ -109,50 +115,6 @@ export interface ServerLogin {
   user: ServerUser;
 }
 
-export interface ServerAbsen {
-  id?: string;
-  tgl: string;
-  nama: string;
-  peran: 'Murid' | 'Pelatih';
-  lokasi: string;
-  st: 'Hadir' | 'Tidak Hadir';
-}
-
-export interface AbsenPayload {
-  tgl: string;
-  nama: string;
-  peran: 'Murid' | 'Pelatih';
-  lokasi: string;
-  st: 'Hadir' | 'Tidak Hadir';
-}
-
-export interface AbsenResult {
-  success: boolean;
-  message?: string;
-  data?: ServerAbsen[];
-}
-
-export interface ServerSiswa {
-  id: string;
-  nama: string;
-  usia: number;
-  lokasi: string;
-  paket: string;
-  berlakuSd: string;
-  aktif: boolean;
-  telp: string;
-  fotoUrl?: string;
-  profilePictureUrl?: string;
-}
-
-export interface ServerProfil {
-  userId: string;
-  nama: string;
-  email: string;
-  role: string;
-  lokasi?: string;
-  avatarUrl?: string;
-}
-
+export * from './operationalTypes';
 export type { ServerRegistration, ServerRegistrationDetail } from './registrationTypes';
 export * from './monitoringTypes';

@@ -18,9 +18,13 @@ export default function Profil() {
   );
 
   const displayName = profil?.nama ?? user!.nama;
-  const displayEmail = profil?.email ?? user!.email ?? user!.username;
+  const isInternalEmail = profil?.email?.endsWith('@internal.tiryalumba.local');
+  const displayContact =
+    user!.role === 'pengelola'
+      ? (profil?.phone ?? user!.phone ?? user!.username)
+      : (isInternalEmail ? '-' : (profil?.email ?? user!.email ?? user!.username));
   const displayLokasi = profil?.lokasi ?? user!.lokasi ?? 'Semua cabang kolam';
-  const avatarUrl = assetUrl(profil?.avatarUrl);
+  const avatarUrl = assetUrl(profil?.avatarUrl ?? user!.avatarUrl);
 
   if (isLoading) {
     return <ProfilLoading />;
@@ -44,7 +48,7 @@ export default function Profil() {
         <div className="md:col-span-2">
           <ProfilDetailCard
             displayName={displayName}
-            displayEmail={displayEmail}
+            displayEmail={displayContact}
             displayLokasi={displayLokasi}
             role={user!.role}
           />
