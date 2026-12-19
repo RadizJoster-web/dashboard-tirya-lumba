@@ -1,115 +1,72 @@
 import { Link } from 'react-router-dom';
-import { ArrowUpRight, CalendarDays, CreditCard, MapPin, ShieldCheck, Wallet } from 'lucide-react';
-import { Card } from '../../components/ui';
+import { Callout, DocH3, DocP, DocSection, StepList } from './DocPrimitives';
 
 const MASTER_PAGES = [
-  {
-    icon: MapPin,
-    path: '/lokasi',
-    title: 'Lokasi & Area',
-    func: 'Mengelola wilayah (Area) dan data kolam renang (kategori, foto, link Google Maps).',
-    whenToEdit: 'Ada kolam kerjasama/non-kerjasama baru, tutup, ganti foto, atau ubah titik peta.',
-  },
-  {
-    icon: CalendarDays,
-    path: '/jadwal',
-    title: 'Jadwal & Sesi',
-    func: 'Mengatur daftar sesi latihan dan rentang jam mulai–selesai (WIB) per hari untuk tiap kolam.',
-    whenToEdit: 'Jam operasional kolam berubah, tambah/kurangi sesi harian, atau ubah jam weekend.',
-  },
-  {
-    icon: Wallet,
-    path: '/paket',
-    title: 'Harga & Paket',
-    func: 'Mengatur tarif Reguler (Anak < 15 thn / Dewasa ≥ 15 thn), Privat, jumlah sesi, dan biaya daftar.',
-    whenToEdit: 'Penyesuaian harga kolam, promo, atau perubahan biaya pendaftaran murid baru.',
-  },
-  {
-    icon: CreditCard,
-    path: '/pembayaran',
-    title: 'Pembayaran',
-    func: 'Mengatur media pembayaran manual (Transfer Bank & QRIS) yang tampil di form pendaftaran.',
-    whenToEdit: 'Pergantian nomor rekening, pembaruan gambar QRIS, atau menonaktifkan media tertentu.',
-  },
-  {
-    icon: ShieldCheck,
-    path: '/pengelola',
-    title: 'Pengelola',
-    func: 'Membuat akun Pengelola Kolam dan menugaskannya ke kolam renang spesifik.',
-    whenToEdit: 'Ada pengelola baru, rotasi kolam tugas, atau menonaktifkan akun pengelola lama.',
-  },
+  { path: '/lokasi', title: 'Lokasi', func: 'Daftar area dan kolam renang beserta kategori, foto, dan titik Google Maps.', when: 'Ada kolam baru, kolam berhenti bekerja sama, atau foto/lokasi berubah.' },
+  { path: '/jadwal', title: 'Jadwal & Sesi', func: 'Jam mulai dan selesai setiap sesi latihan per hari untuk tiap kolam.', when: 'Jam operasional kolam berubah atau ada sesi yang ditambah/dikurangi.' },
+  { path: '/paket', title: 'Harga & Paket', func: 'Tarif kelas Reguler (Anak/Dewasa) dan Privat, jumlah pertemuan, serta biaya pendaftaran.', when: 'Ada kenaikan harga, promo, atau perubahan biaya pendaftaran.' },
+  { path: '/pembayaran', title: 'Pembayaran', func: 'Rekening Transfer Bank dan QRIS yang tampil di formulir pendaftaran murid.', when: 'Rekening atau gambar QRIS berganti, atau ada media yang perlu dinonaktifkan.' },
+  { path: '/pengelola', title: 'Pengelola', func: 'Akun Pengelola Kolam dan kolam yang menjadi tanggung jawabnya.', when: 'Ada pengelola baru, rotasi kolam, atau pengelola berhenti.' },
 ];
 
 const NEW_POOL_STEPS = [
-  { step: '1', title: 'Tambah Area & Lokasi Kolam', desc: 'Buka Lokasi → tambah Area bila wilayah baru, lalu tambahkan Lokasi Kolam beserta kategori (Kerjasama / Non-Kerjasama), foto, dan link Google Maps.' },
-  { step: '2', title: 'Atur Jadwal & Sesi Kolam', desc: 'Buka Jadwal & Sesi → pilih kolam baru, lalu tentukan hari operasional dan jam mulai–selesai (WIB) agar jadwal pelatih dan absensi aktif.' },
-  { step: '3', title: 'Buat Harga & Paket', desc: 'Buka Harga & Paket → pilih kolam baru, lalu atur tarif Reguler (Anak/Dewasa), Privat, jumlah pertemuan, dan biaya pendaftaran murid baru.' },
-  { step: '4', title: 'Buat Akun Pengelola Kolam', desc: 'Buka Pengelola → buat akun pengelola dan tautkan langsung ke kolam baru agar bisa memverifikasi pendaftar dan mengisi absensi.' },
-  { step: '5', title: 'Buka Switch Pendaftaran Pelatih', desc: 'Buka Monitoring Kuota → pastikan tombol Switch kolam baru dalam posisi BUKA agar calon pelatih dapat mendaftar dan memilih jadwal di kolam ini.' },
-  { step: '6', title: 'Pastikan Media Pembayaran Aktif', desc: 'Cek menu Pembayaran agar minimal tersedia 1 rekening Transfer Bank atau QRIS aktif. Setelah pelatih disetujui, kolam siap menerima murid.' },
+  { title: 'Tambahkan lokasi kolam', desc: 'Di menu Lokasi, buat area baru jika belum ada, lalu tambahkan kolam beserta kategori (Kerjasama / Non-Kerjasama), foto, dan link Google Maps.' },
+  { title: 'Atur jadwal dan sesi', desc: 'Di menu Jadwal & Sesi, pilih kolam baru lalu tentukan hari operasional serta jam setiap sesi. Tanpa langkah ini pelatih tidak bisa memilih jadwal dan absensi tidak dapat dibuka.' },
+  { title: 'Tentukan harga dan paket', desc: 'Di menu Harga & Paket, isi tarif Reguler dan Privat, jumlah pertemuan, serta biaya pendaftaran untuk kolam tersebut.' },
+  { title: 'Buat akun pengelola', desc: 'Di menu Pengelola, buat akun dan tautkan ke kolam baru agar pengelola dapat memverifikasi pendaftaran dan mengisi absensi.' },
+  { title: 'Buka pendaftaran pelatih', desc: 'Di Monitoring Kuota, pastikan switch kolam baru dalam posisi Buka agar calon pelatih dapat mendaftar di kolam tersebut.' },
+  { title: 'Pastikan media pembayaran aktif', desc: 'Cek menu Pembayaran: minimal satu rekening atau QRIS harus aktif. Setelah pelatih disetujui, kolam siap menerima murid.' },
 ];
 
-export function MasterDataGuideSection() {
+export function MasterDataGuideSection({ number }: { number: number }) {
   return (
-    <Card
-      title="4. Master Data & Alur Penambahan Kolam Baru"
-      subtitle="Ringkasan fungsi setiap halaman Master Data, waktu perubahan, dan urutan setup kolam baru."
-      bodyClassName="space-y-6"
+    <DocSection
+      id="master-data"
+      number={number}
+      audience="Admin Pusat"
+      title="Master Data"
+      lead="Master Data adalah pengaturan dasar yang dipakai oleh seluruh sistem. Perubahan di sini langsung tampil di website pendaftaran dan memengaruhi pelatih, murid, serta pengelola."
     >
-      <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
-        {MASTER_PAGES.map((item) => {
-          const Icon = item.icon;
-          return (
-            <div key={item.title} className="flex flex-col justify-between rounded-xl border border-slate-200 bg-slate-50/60 p-4 space-y-2.5">
-              <div className="space-y-2">
-                <div className="flex items-center justify-between gap-2">
-                  <div className="flex items-center gap-2 text-sm font-bold text-[#1D3557]">
-                    <Icon size={16} className="text-[#0077B6] shrink-0" />
-                    <span>{item.title}</span>
-                  </div>
-                  <Link
-                    to={item.path}
-                    className="inline-flex items-center gap-0.5 text-xs font-semibold text-[#0077B6] hover:underline"
-                  >
-                    Buka <ArrowUpRight size={13} />
-                  </Link>
-                </div>
-                <p className="text-[13px] text-slate-700 leading-5">
-                  <strong>Fungsi:</strong> {item.func}
-                </p>
-              </div>
-              <p className="text-[13px] text-slate-600 leading-5 border-t border-slate-200 pt-2">
-                <strong className="text-[#0077B6]">Kapan diubah:</strong> {item.whenToEdit}
-              </p>
-            </div>
-          );
-        })}
-      </div>
-
-      <div className="rounded-xl border border-[#00B4D8]/30 bg-[#E0FBFC]/25 p-4 sm:p-5 space-y-4">
-        <div>
-          <h4 className="font-display text-base font-bold text-[#1D3557]">
-            Workflow Menambahkan Kolam Kerjasama / Non-Kerjasama Baru
-          </h4>
-          <p className="text-xs text-slate-600 mt-0.5">
-            Jalankan secara berurutan agar Pengelola, Pelatih, dan Murid dapat langsung beroperasi tanpa kendala:
-          </p>
+      <div className="space-y-3">
+        <DocH3>Fungsi setiap halaman</DocH3>
+        <div className="overflow-x-auto rounded-lg border border-slate-200">
+          <table className="w-full min-w-[640px] text-left text-[15px]">
+            <thead className="bg-slate-50 text-xs uppercase tracking-wide text-slate-500">
+              <tr>
+                <th className="px-4 py-3 font-semibold">Halaman</th>
+                <th className="px-4 py-3 font-semibold">Fungsi</th>
+                <th className="px-4 py-3 font-semibold">Kapan perlu diubah</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-slate-200 align-top leading-7 text-slate-700">
+              {MASTER_PAGES.map((p) => (
+                <tr key={p.path}>
+                  <td className="whitespace-nowrap px-4 py-3">
+                    <Link to={p.path} className="font-semibold text-[#0077B6] underline-offset-4 hover:underline">
+                      {p.title}
+                    </Link>
+                  </td>
+                  <td className="px-4 py-3">{p.func}</td>
+                  <td className="px-4 py-3">{p.when}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
         </div>
-
-        <ol className="grid gap-3 md:grid-cols-2">
-          {NEW_POOL_STEPS.map((s) => (
-            <li key={s.step} className="flex items-start gap-3 rounded-xl border border-slate-200 bg-white p-3.5 shadow-2xs">
-              <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[#0077B6] text-xs font-bold text-white">
-                {s.step}
-              </span>
-              <div className="space-y-1">
-                <p className="text-sm font-bold text-[#1D3557]">{s.title}</p>
-                <p className="text-[13px] text-slate-600 leading-5">{s.desc}</p>
-              </div>
-            </li>
-          ))}
-        </ol>
       </div>
-    </Card>
+
+      <div className="space-y-4">
+        <DocH3>Alur menambahkan kolam baru</DocH3>
+        <DocP>
+          Berlaku untuk kolam kerjasama maupun non-kerjasama. Ikuti urutan berikut agar pelatih, murid, dan pengelola
+          dapat langsung beroperasi.
+        </DocP>
+        <StepList steps={NEW_POOL_STEPS} />
+        <Callout variant="note" title="Urutan itu penting">
+          Pelatih hanya bisa memilih kolam yang sudah memiliki jadwal sesi, dan murid hanya bisa mendaftar jika kolam
+          memiliki paket harga serta pelatih yang sudah disetujui.
+        </Callout>
+      </div>
+    </DocSection>
   );
 }
